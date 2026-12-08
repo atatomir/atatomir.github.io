@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>DIANA & ALEX - Invitație Nuntă</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.0/src/thin/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" href="img/orange.svg" type="image/svg+xml">
+    <link rel="icon" href="img/orange.svg" sizes="any">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600&display=swap" rel="stylesheet"> 
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/csns/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="sctylesheet">
+    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/styleevent.css" rel="stylesheet">
+    <link href="scss/countdown.scss" rel="stylesheet">
+    <link href="css/styleevent.css.map" rel="stylesheet">
+</head>
+
+<body data-spy="scroll" data-target=".navbar" data-offset="51">
+    
+    
+    <div id="preloader">
+    <div id="preloader-bg"></div>
+</div>
+
+    <!-- Navbar Start -->
+    <nav class="navbar fixed-top shadow-sm navbar-expand-lg navbar-dark py-3 py-lg-0 px-lg-5" style="background-color: #d89727 ;" >
+        <a href="index.html" class="navbar-brand d-block d-lg-none">
+            
+            <h2 class="font-primary mb-n2 " style="color: #ffffff; letter-spacing: 3px;">DIANA <img 
+  src="img/and.svg" 
+  alt="&" 
+  class="and-symbol1 and-mobile1"
+/> ALEX</h2>
+        </a>
+        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+            
+            <span class="navbar-toggler-icon" style="color:white;"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse" style="background-color: #d89727 ;">
+            <div class="navbar-nav ml-auto py-0">
+                <a href="#story" class="nav-item nav-link active" style="color:white;">DETALII</a>
+                  <a href="#itin" class="nav-item nav-link" style="color:white;">Locație</a>
+             
+                
+              
+                
+            </div>
+            <a href="index.html" class="navbar-brand mx-5 d-none d-lg-block">
+                <h1 class="font-primary mb-n2" style="color:white; letter-spacing: 3px;">DIANA <img 
+  src="img/and.svg" 
+  alt="&" 
+  class="and-symbol1 and-mobile1"
+/> ALEX</h1>
+            </a>
+            <div class="navbar-nav mr-auto py-0">
+                
+                
+                  
+                  <a href="#rsvp" class="nav-item nav-link" style="color:white;">CONFIRMARE</a>
+
+                <a href="#poze" class="nav-item nav-link" style="color:white;">ALBUM</a>
+              
+                
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+<style> /* Implicit (fără margin-left pe mobil) */
+#navbarCollapse {
+  margin-left: 0;
+}
+
+/* Aplică margin-left doar pe desktop (min-width: 992px) */
+@media (min-width: 992px) {
+  #navbarCollapse {
+    margin-left: -100px;
+  }
+}
+</style>
+
+
+    <!-- Carousel Start -->
+    <div class="container-fluid p-0 mb-5 pb-5" id="home">
+        <div id="header-carousel" class="carousel slide carousel-fade" data-ride="carousel">
+            <div class="carousel-inner">
+                
+                <div class="carousel-item position-relative active" style="height: 100vh; min-height: 400px;">
+                          <style>
+  /* Setează stilul pentru desktop și dispozitive mari */
+ .fundal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("img/fundaldiades.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.fundal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.38);   /* 0.35–0.65 e zona cea mai folosită */
+    pointer-events: none;               /* să nu blocheze click-urile */
+}
+
+@media (max-width: 768px) {
+    .fundal {
+        background-image: url("img/fundaldiamob.jpeg");
+        background-position: center center;
+    }
+}
+
+
+.palmier-left, .palmier-right {
+                            position: absolute;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            z-index: 1;
+                            transition: transform 0.1s ease-in-out;
+                        }
+    
+                        .palmier-left {
+                            left: -40%;
+                            width: 100%;
+                        }
+    
+                        .palmier-right {
+                            right: -40%;
+                            width: 100%;
+                        }
+
+                        /* Containere pentru animatie */
+.palmier-left-container, .palmier-right-container {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none; /* să nu interfereze cu interacțiunile */
+}
+
+.palmier-left-container {
+    left: 0;
+    animation: waveLeft 3s ease-in-out infinite alternate;
+}
+
+.palmier-right-container {
+    right: 0;
+    animation: waveRight 3s ease-in-out infinite alternate;
+}
+
+/* Animatie val (stânga-dreapta subtil) */
+@keyframes waveLeft {
+    0% { transform: rotate(-1deg) translateX(-3px); }
+    100% { transform: rotate(1deg) translateX(3px); }
+}
+
+@keyframes waveRight {
+    0% { transform: rotate(1deg) translateX(3px); }
+    100% { transform: rotate(-1deg) translateX(-3px); }
+}
+
+
+
+
+    .palmier-left {
+                                top: 23%;
+                            left: -100%;
+                            width:210%;
+                        }
+    
+                        .palmier-right {
+                            top: 40%;
+                            right: -50%;
+                            width: 100%;
+                        }
+}
+</style>
+
+
+
+<img src="img/fundaldia.jpeg" class="fallback-img" id="fallback-img">
+<!-- Overlay întunecat --> <div class="video-overlay"></div>
+
+<script>
+(function(){
+    const video = document.getElementById('bg-video');
+    const fallback = document.getElementById('fallback-img');
+
+    // Încearcă să pornești video-ul
+    video.play().catch(() => {
+        // Dacă nu merge autoplay, arată imaginea
+        fallback.style.display = 'block';
+        video.style.display = 'none';
+    });
+
+    // Dacă video-ul poate fi redat, ascunde fallback
+    video.addEventListener('canplay', () => {
+        fallback.style.display = 'none';
+        video.style.display = 'block';
+        video.playbackRate = 0.8;
+    });
+})();
+</script>
+
+<script>
+    // JavaScript pentru efectul de parallax
+    window.addEventListener('scroll', function() {
+        let scrollPosition = window.scrollY;
+
+        // Modifică poziția și dimensiunea palmierilor
+        let palmierLeft = document.getElementById('palmier-left');
+        let palmierRight = document.getElementById('palmier-right');
+
+        // Dimensiunea scade odată cu scroll-ul
+        let scaleFactor = 1.0 - scrollPosition / 1000;
+        if (scaleFactor < 0.5) scaleFactor = 0.5; // Limita minimă
+
+        // Palmierii se îndepărtează de centru
+        let translateX = scrollPosition / 3;
+
+        palmierLeft.style.transform = `translateY(-50%) translateX(-${translateX}px) scale(${scaleFactor})`;
+        palmierRight.style.transform = `translateY(-50%) translateX(${translateX}px) scale(${scaleFactor})`;
+    });
+</script>
+
+<div class="fundal" style="object-fit: cover;"></div>
+
+
+
+
+                    <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+                        <div  class="p-3" style="max-width: 900px;"><br><br><br><br><br><br><br>
+                            <h2 class="display-c font-primary text-yl pzer mt-n3 mb-md-4" style="letter-spacing: 0px;">
+  diana 
+<img 
+  src="img/and.svg" 
+  alt="&" 
+  class="and-symbol and-mobile"
+/>
+  alex
+</h2>
+                            <div class="d-inline-block py-3 px-4">
+                                <h5 class="text font-weight-normal text-yl m-0" style="letter-spacing: 2px;">
+                                  
+                                    <br> <br>  </h5>
+                                    <h5 class="text font-weight-normal text-yl m-0" style="letter-spacing: 2px;">
+                                    <span class="beautiful-font"> 25 APRILIE 2026</span>  
+                                    <br> <br>  </h5>
+                                    <h5 data-aos="fade-up" class="cormorant-text">
+                                       
+                                    </h5>
+                                
+                          <div class="scroll-down-wrapper">
+    <a href="#story" class="scroll-text-link"></a>
+    <a href="#story" class="scroll-down-arrow"></a>
+</div>
+
+                            </div>
+                            
+                            
+                            
+                            
+                     <style>
+                     
+                     .and-symbol {
+  vertical-align: middle;
+  margin: 0 0.1em;
+  width: auto;
+}
+
+.and-mobile {
+  height: 0.5em;
+}
+
+@media (min-width: 768px) {
+  .and-mobile {
+    height: 0.7em;       /* sau 1.6em, 2em – testează ce arată bine */
+  }
+}
+
+
+
+  .and-symbol1 {
+  vertical-align: middle;
+  margin: 0 0.1em;
+  width: auto;
+}
+
+.and-mobile1 {
+  height: 1.4em;
+  margin-top:-5px;
+}
+
+@media (min-width: 768px) {
+  .and-mobile1 {
+    height: 0.9em;
+    margin-top:-10px;/* sau 1.6em, 2em – testează ce arată bine */
+  }
+}
+                     
+                     
+                     
+                     .text-yl {
+                         color:white;
+                    
+                     }
+                     
+                     .p-3 {
+  max-width: 900px;
+  margin-top: 120px;
+}
+
+/* Stilul pentru mobil (sub 768px) */
+@media (max-width: 768px) {
+  .p-3 {
+    margin-top: -130px;
+     
+  }
+  
+  #titlu{
+      font-size: 3.4rem;
+  }
+  
+  
+}
+
+
+
+
+/* wrapper centrat */
+.scroll-down-wrapper {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* text mare clicabil */
+.scroll-text-link {
+    display: block;
+    font-size: 22px;       /* text mai mare */
+    font-weight: 600;
+    color: white;
+    letter-spacing: 1px;
+    margin-bottom: 12px;   /* distanță față de săgeată */
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+/* optional: schimbă subtil opacitatea la hover */
+.scroll-text-link:hover {
+    opacity: 0.8;
+}
+
+/* săgeata minimalistă */
+.scroll-down-arrow {
+    width: 24px;
+    height: 24px;
+
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+
+    transform: rotate(-45deg);
+    display: block;
+    margin: 0 auto;
+
+    animation: arrowBounce 2s infinite;
+    text-decoration: none;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* fără efecte la interacțiune */
+.scroll-down-arrow:hover,
+.scroll-down-arrow:focus,
+.scroll-down-arrow:active {
+    outline: none;
+    box-shadow: none;
+}
+
+/* animație discretă */
+@keyframes arrowBounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0) rotate(-45deg);
+    }
+    40% {
+        transform: translateY(6px) rotate(-45deg);
+    }
+    60% {
+        transform: translateY(3px) rotate(-45deg);
+    }
+}
+
+/* scroll smooth */
+html {
+    scroll-behavior: smooth;
+}
+
+
+
+
+
+
+</style>
+
+
+
+<style>
+    /* Video + overlay */
+    .fundal-video {position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0}
+    .video-overlay {position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.35);z-index:0}
+
+    /* Palmieri */
+    .palmier-left,.palmier-right{position:absolute;top:50%;transform:translateY(-50%);z-index:1;transition:transform .1s}
+    .palmier-left{left:-40%;width:100%}
+    .palmier-right{right:-40%;width:100%}
+    .palmier-left-container,.palmier-right-container{position:absolute;top:0;width:100%;height:100%;z-index:1;pointer-events:none}
+    .palmier-left-container{left:0;animation:waveLeft 3s ease-in-out infinite alternate}
+    .palmier-right-container{right:0;animation:waveRight 3s ease-in-out infinite alternate}
+    @keyframes waveLeft{0%{transform:rotate(-1deg) translateX(-3px)}100%{transform:rotate(1deg) translateX(3px)}}
+    @keyframes waveRight{0%{transform:rotate(1deg) translateX(3px)}100%{transform:rotate(-1deg) translateX(-3px)}}
+
+    @media (max-width:768px){
+        .palmier-left{top:23%;left:-100%;width:210%}
+        .palmier-right{top:40%;right:-50%;width:100%}
+        .p-3{margin-top:0!important}
+        #titlu{font-size:1.5rem!important}
+    }
+    .p-3{max-width:900px;margin-top:120px}
+
+    /* PRELOADER – funcțional 100% */
+    #preloader{
+        position:fixed;inset:0;z-index:9999;background:#000;
+        display:flex;justify-content:center;align-items:center;
+        opacity:1;transform:translateY(0);
+        transition:opacity .9s ease-out,transform 1s ease-in-out;
+    }
+    #preloader.hide{opacity:0;transform:translateY(-100%);}
+    #preloader-bg{
+        position:absolute;inset:0;
+        height:100%;
+        background:url('img/preloaderdoa.jpg') center/cover no-repeat;
+        z-index:9999;
+    }
+</style>
+
+<script>
+    // === PRELOADER + VIDEO (funcționează peste tot) ===
+    (function(){
+        const preloader   = document.getElementById('preloader');
+        const video       = document.getElementById('bg-video');
+        const preloaderImg = new Image();
+        preloaderImg.src = 'img/preloaderpalmiul1.jpg';
+
+        function hidePreloader(){
+            preloader.classList.add('hide');
+            setTimeout(() => {
+                preloader.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 1200);
+        }
+
+        // Când imaginea de preloader e gata
+        preloaderImg.onload = function(){
+            // Pornim video-ul (obligatoriu pe mobil)
+            video.play().catch(() => {}); // ignorăm eroarea dacă e blocat autoplay
+            video.playbackRate = 0.8;     // 20% mai lent
+
+            // Ascundem preloader-ul după minim 1.8s (să se vadă frumos)
+            setTimeout(hidePreloader, 800);
+        };
+
+        // Dacă imaginea e deja în cache
+        if(preloaderImg.complete){
+            video.play().catch(() => {});
+            video.playbackRate = 0.8;
+            setTimeout(hidePreloader, 800);
+        }
+
+        // Click/tap = sare peste preloader instant
+        preloader.addEventListener('click', () => {
+            video.play().catch(() => {});
+            hidePreloader();
+        });
+
+        // Backup absolut: niciodată nu rămâne blocat
+        setTimeout(hidePreloader, 3000);
+    })();
+
+    // === PARALLAX PALMIERI ===
+    window.addEventListener('scroll', function(){
+        let s = window.scrollY;
+        let left  = document.getElementById('palmier-left');
+        let right = document.getElementById('palmier-right');
+        let scale = Math.max(0.5, 1 - s/1000);
+        let move  = s/3;
+        left.style.transform  = `translateY(-50%) translateX(-${move}px) scale(${scale})`;
+        right.style.transform = `translateY(-50%) translateX(${move}px) scale(${scale})`;
+    });
+    
+    video.load(); // încarcă imediat video-ul
+video.addEventListener('canplaythrough', () => {
+    video.play().catch(() => {});
+});
+</script>
+
+                                <span></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+              
+            </div>
+           
+        </div>
+    </div>
+    <!-- Carousel End -->
+
+
+    <!-- Video Modal Start -->
+    <div class="modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>        
+                    <!-- 16:9 aspect ratio -->
+                    <div class="embed-responsive embed-responsive-16by9">
+                        <iframe class="embed-responsive-item" src="" id="video"  allowscriptaccess="always" allow="autoplay"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Video Modal End -->
+    
+
+
+    <!-- Story Start -->
+    
+    <!-- Story End -->
+
+    <div class="container-fluid py-5" id="story">
+        <div class="container pt-5 pb-3">
+           
+       
+      <style>
+    .countdown-boxes {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .box {
+        background: #d89727;
+        border-radius: 12px;
+        padding: 18px 12px;
+        width: 110px;
+        text-align: center;
+        color: #ffffff;
+    }
+
+    .number {
+        font-size: 52px;
+        font-weight: bold;
+        line-height: 1;
+    }
+
+    .label {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-top: 8px;
+        opacity: 0.9;
+    }
+
+    /* Responsive - și mai compact pe mobil */
+    @media (max-width: 768px) {
+        .box {
+            width: 90px;
+            padding: 15px 10px;
+        }
+        .number {
+            font-size: 44px;
+        }
+        .label {
+            font-size: 13px;
+        }
+        .countdown-container {
+            max-width: 500px;
+            padding: 20px 10px;
+        }
+        .countdown-boxes {
+            gap: 12px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .box {
+            width: 75px;
+            padding: 12px 8px;
+        }
+        .number {
+            font-size: 38px;
+        }
+        .countdown-boxes {
+            gap: 10px;
+        }
+    }
+</style>
+
+<script>
+    function updateCountdown() {
+        const weddingDate = new Date("2026-04-25T12:00:00").getTime();
+        const now = new Date().getTime();
+        let timeLeft = weddingDate - now;
+        if (timeLeft <= 0) {
+            timeLeft = now - weddingDate;
+            const title = document.getElementById("countdown-title");
+            if (title) title.textContent = "Căsătoriți de";
+        }
+
+        {
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            if (!document.getElementById("days")) return;
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+            document.getElementById("days").textContent = days.toString().padStart(2, '0');
+            document.getElementById("hours").textContent = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").textContent = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").textContent = seconds.toString().padStart(2, '0');
+        }
+    }
+
+    setInterval(updateCountdown, 1000);
+    document.addEventListener("DOMContentLoaded", updateCountdown);
+</script>
+    
+    
+      <style>
+  img.responsive {
+    width: 50%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (max-width: 600px) {
+    img.responsive {
+      width: 100%;
+    }
+  }
+  
+  img.responsiveup {
+    width: 50%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom:-50px;
+  }
+
+  @media (max-width: 600px) {
+    img.responsiveup {
+      width: 100%;
+      margin-bottom:-100px;
+    }
+  }
+  
+   img.responsiveup2 {
+    width: 50%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom:-50px;
+  }
+
+  @media (max-width: 600px) {
+    img.responsiveup2 {
+      width: 100%;
+      margin-bottom:-20px;
+    }
+  }
+  
+   img.responsiveup1 {
+    width: 50%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom:-70px;
+  }
+
+  @media (max-width: 600px) {
+    img.responsiveup1 {
+            width: 100%;
+        margin-bottom: -70px;
+        margin-left: 0px;
+    }
+  }
+  
+   .responsive {
+  width: 50%;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #000;
+}
+
+@media (max-width: 600px) {
+  .responsive {
+    width: 100%;
+  }
+}
+
+  
+  img.responsive1 {
+    width: 20%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (max-width: 600px) {
+    img.responsive1 {
+      width: 100%;
+    }
+  }
+</style>
+
+<br><br><br>
+
+
+<img 
+  src="img/datadoa.png" 
+  alt="Descriere imagine" 
+  class="responsive"
+/>
+<br><br> 
+  
+
+<br><br>
+<div class="section-title position-relative text-center">
+    <br><br><br>
+    <h1 class="font-primary display-4" style="text-transform: uppercase; letter-spacing: 3px; color: #d89727; font-size:1.5rem;" id="countdown-title">ne vedem în</h1>
+</div>
+
+<!-- Countdown Timer -->
+<div class="countdown-container" style="width: 100%; max-width: 650px; margin: 0 auto; padding: 25px 15px; text-align: center; color: #ffffff; border-radius: 10px;">
+    <div class="countdown-boxes">
+        <div class="box">
+            <div class="number" id="days">00</div>
+            <div class="label">ZILE</div>
+        </div>
+        <div class="box">
+            <div class="number" id="hours">00</div>
+            <div class="label">ORE</div>
+        </div>
+        <div class="box">
+            <div class="number" id="minutes">00</div>
+            <div class="label">MINUTE</div>
+        </div>
+        <div class="box">
+            <div class="number" id="seconds">00</div>
+            <div class="label">SECUNDE</div>
+        </div>
+    </div>
+</div>
+
+<br><br><br>
+
+
+
+  <div class="section-title position-relative text-center">
+                <h1 class="font-primary display-4" style="font-size: 1.5rem; text-align: center; text-transform: uppercase; letter-spacing: 3px; color: #d89727;" >Povestea Noastră</h1><br>
+              <p class="josefin-text1" style="text-align: center; font-size: 20px;">
+Povestea noastră a început încă din clasa I, când ne-am cunoscut, deși primul „te plac” a venit șase ani mai târziu, după o tabără împreună. Au urmat multe emoții și momente frumoase – de la ținutul de mână pe sub bancă, până la ieșirile noastre la “Bella Italia” de după școală, noi am crescut împreună.<br><br>
+
+Adevărata provocare a venit odată cu finalizarea liceului. Pentru prima oară am locuit în țări diferite: Diana a început facultatea la București, iar Alex la Oxford, dar vacanțele și vizitele ne-au ajutat să ne continuăm povestea în timp ce ne maturizam. După facultate, au urmat încă doi ani în care Alex a lucrat în străinătate, însă ne-am promis că ne vom muta împreună, așteptând răbdători acest moment. Promisiunea s-a împlinit la sfârșitul anului 2024.<br><br>
+
+Pe 19 aprilie 2025, ne-am logodit pe o barcă în jurul insulei Capri și, de atunci, așteptăm începutul noului capitol din viața noastră, alături de familie și prieteni. <br><br>
+Vă mulțumim că faceți parte din povestea noastră și sperăm să ne distrăm cu toții până dimineața, iar bucuria voastră să o purtăm în suflet toată viața!
+</p>
+
+<br><br> 
+
+
+<div class="responsive carousel">
+    <button class="carousel-btn prev">&#10094;</button>
+
+    <div class="carousel-track">
+        <img src="img/mar123.jpg" alt="">
+        <img src="img/mar5.JPG" alt="">
+        <img src="img/mar3.JPG" alt="">
+         <img src="img/mar2.jpg" alt="">
+          
+           <img src="img/mar4.JPG" alt="">
+            
+             <img src="img/mar6.jpg" alt="">
+         <img src="img/mar7.jpg" alt="">
+         
+            
+       
+    </div>
+
+    <button class="carousel-btn next">&#10095;</button>
+</div>
+
+<style>
+  .carousel {
+    position: relative;
+    overflow: hidden;
+}
+
+/* track imagini */
+.carousel-track {
+    display: flex;
+    transition: transform 0.4s ease;
+}
+
+.carousel-track img {
+    width: 100%;
+    flex-shrink: 0;
+    object-fit: cover;
+    display: block;
+}
+
+/* butoane săgeți */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    color: #fff;
+    border: none;
+    font-size: 32px;
+    padding: 0;
+    cursor: pointer;
+    z-index: 10;
+    outline: none;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* elimină orice efect vizual */
+.carousel-btn:hover,
+.carousel-btn:focus,
+.carousel-btn:active {
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+    opacity: 1;
+}
+
+/* poziționare săgeți */
+.carousel-btn.prev {
+    left: 10px;
+}
+
+.carousel-btn.next {
+    right: 10px;
+}
+
+/* opțional: ascunde săgețile pe mobil */
+@media (max-width: 600px) {
+    .carousel-btn {
+        font-size: 26px;
+    }
+}
+</style>
+
+
+
+
+
+<style>
+    @media (max-width: 768px) {
+  .responsivesc {
+    font-size: 5px;
+  }
+}
+</style>
+
+
+<!-- Sectiune noua cu text -->
+
+  
+      <!-- Cununie civilă -->
+    
+  
+      <!-- Cununie religioasă -->
+    
+  
+              
+              <!-- Cununie civilă -->
+            
+              <!-- Petrecere -->
+             
+
+<br><br> 
+
+
+
+
+
+
+
+
+
+<script>
+const track = document.querySelector('.carousel-track');
+const slides = document.querySelectorAll('.carousel-track img');
+const prevBtn = document.querySelector('.carousel-btn.prev');
+const nextBtn = document.querySelector('.carousel-btn.next');
+
+let index = 0;
+
+function updateCarousel() {
+    track.style.transform = `translateX(-${index * 100}%)`;
+}
+
+nextBtn.addEventListener('click', () => {
+    index = (index + 1) % slides.length;
+    updateCarousel();
+});
+
+prevBtn.addEventListener('click', () => {
+    index = (index - 1 + slides.length) % slides.length;
+    updateCarousel();
+});
+</script>
+
+
+
+            
+               
+  
+          
+              <!-- Dress Code -->
+             
+          
+              <!-- Încălțăminte -->
+              
+      
+
+        <div class="container-fluid py-5" id="itin">
+            <div class="container py-5">
+              
+              <!-- Cununie civilă -->
+      
+              <!-- Petrecere -->
+              <div class="section-title position-relative text-center">
+                <h1 class="font-primary display-4" style="font-size: 1.5rem; text-align: center; text-transform: uppercase; letter-spacing: 3px; color: #d89727;" >Locație</h1>
+       <!-- Include Phosphor Icons Thin – pune în <head> dacă nu e deja -->
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.0/src/thin/style.css">
+
+<div style="max-width: 620px; margin: 40px auto; text-align: center;">
+    <!-- Programul evenimentelor -->
+
+    <!-- Locația -->
+ <p class="josefin-text1" style="font-size: 20px; line-height: 2; margin: 0;">
+    <strong>Cununia Civilă</strong><br>
+    Teatrul „Maria Filotti”
+    Brăila<br>
+    <a href="https://www.tmf.ro/" target="_parent" style="color:#5d7484;">https://www.tmf.ro/</a>
+</p>
+
+
+              </div>
+              
+              <img 
+  src="img/teatrudia.jpeg" 
+  alt="Descriere imagine" 
+  class="responsive"
+/> <br><br>
+ <iframe 
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2807.8084196084674!2d27.970587876795157!3d45.27188334624916!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b729c2098b790b%3A0xa1df84db683a310!2zVGVhdHJ1bCDigJ5NYXJpYSBGaWxvdHRp4oCd!5e0!3m2!1sro!2sro!4v1768300206546!5m2!1sro!2sro" 
+allowfullscreen="" 
+loading="lazy" 
+referrerpolicy="no-referrer-when-downgrade">
+</iframe> 
+<br><br><br>
+  <p class="josefin-text1" style="font-size: 20px; line-height: 2; margin: 0;">
+       
+        <strong>Cununia  Religioasă
+ </strong><br>
+Biserica „Sf. Nicolae”
+<br>Brăila, ora 16:00
+    </p>
+
+              </div>
+             
+              <img 
+  src="img/bisericadia1.jpeg" 
+  alt="Descriere imagine" 
+  class="responsive"
+/> <br><br>
+  <iframe 
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2807.987347262677!2d27.969567976794835!3d45.26826654648965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b729ebc29da96d%3A0xf070418a892043e5!2sBiserica%20%22Sf%C3%A2ntul%20Nicolae%22%20Br%C4%83ila!5e0!3m2!1sro!2sro!4v1768300234346!5m2!1sro!2sro" 
+allowfullscreen="" 
+loading="lazy" 
+referrerpolicy="no-referrer-when-downgrade">
+</iframe> 
+<br><br><br>
+<p class="josefin-text1" style="font-size: 20px; text-align:center; line-height: 2; margin: 0;">
+    <strong>Petrecerea</strong><br>
+    Palace by Orient<br>
+    Sala Diamond<br>
+    Brăila, ora 19:00<br>
+    <a href="https://palacebyorient.ro" target="_parent" style="color:#5d7484;">https://palacebyorient.ro</a>
+</p>
+
+
+              </div>
+             
+              <img 
+  src="img/restaurantdia.jpeg" 
+  alt="Descriere imagine" 
+  class="responsive"
+/> <br><br>
+  <iframe 
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11230.087491813438!2d27.95974607504845!3d45.27767505907875!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b729ad1df6f1bd%3A0x7e74f80f0b793104!2sPalace%20by%20Orient%20-%20Salon%20de%20evenimente%20%C8%99i%20piscin%C4%83%20Br%C4%83ila!5e0!3m2!1sro!2sro!4v1768300288096!5m2!1sro!2sro" 
+allowfullscreen="" 
+loading="lazy" 
+referrerpolicy="no-referrer-when-downgrade">
+</iframe> 
+
+
+
+ 
+
+
+
+<br><br><br>
+
+
+
+
+
+
+  
+          
+              <!-- Dress Code -->
+           
+
+
+
+           
+        
+          
+
+
+
+<style>
+    iframe {
+width: 50%; /* 50% pe ecrane mari */
+height: 300px;
+border: 0;
+display: block;
+margin-left: auto;
+margin-right: auto;
+}
+
+@media (max-width: 600px) {
+iframe {
+width: 100%; /* 100% pe mobil */
+}
+}
+</style>
+
+                   
+                           
+
+                          
+                          
+                      
+
+<style>
+/* Pe desktop (>=768px), facem video-ul mai mic și centrat */
+@media (min-width: 768px) {
+    .video-wrapper {
+        width: 70%; /* Micșorăm dimensiunea videoclipului pe desktop */
+        position: relative;
+    }
+    .video-wrapper video {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* Pe mobil (<768px), videoclipul rămâne pe întreaga lățime */
+@media (max-width: 767px) {
+    .video-wrapper {
+        width: 100%;
+    }
+    .video-wrapper video {
+        width: 100%;
+        height: auto;
+    }
+}
+</style>
+                        
+
+                    
+
+
+    <!-- Event Start -->
+   
+    <!-- Event End -->
+
+
+
+    
+    
+
+
+    <!-- RSVP Start -->
+   
+
+
+
+    <style>
+      .form-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 20px;
+    background-color: #f4f4f4;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-group input[type="radio"] {
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+.form-group input[type="submit"] {
+    font-size: 20px;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 12px 20px; /* Padding consistent pentru a face butonul mai mare */
+    display: block; /* Transformă butonul în block-level pentru aliniere */
+    margin: 0 auto; /* Centrează butonul pe orizontală */
+    text-align: center; /* Asigură că textul este centrat pe orizontală */
+    line-height: 1.5; /* Asigură o înălțime consistentă pentru a alinia textul pe verticală */
+}
+
+.form-group input[type="submit"]:hover {
+    background-color: #303030;
+}
+
+.btn-secondary {
+    background-color: #a79057;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+}
+
+.btn-secondary:hover {
+    background-color: #3c3c3c;
+    color: #ffffff;
+}
+
+.form-group textarea {
+    height: 100px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+    </style>
+    
+    
+    
+    
+    
+ 
+
+   
+  
+
+<div class="container-fluid py-5" id="rsvp">
+  <div class="container py-5">
+    <div class="section-title position-relative text-center">
+      <h6 class="text-uppercase text-primary mb-3" style="letter-spacing: 3px;"></h6>
+      <h1 class="font-primary display-4" style="text-transform: uppercase; letter-spacing: 3px; color: #d89727; font-size:1.5rem;">Confirmare</h1><br>
+      <h6 class="text josefin-text" style="letter-spacing: 0px; font-size: 20px;">
+        Pentru a ne pregăti cu grijă această zi specială, vă rugăm să completați scurtul chestionar până la 1 martie 2026
+      </h6><br><br>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="text-left josefin-text1">
+          <form id="rsvp-form" action="submit.php" method="POST">
+            <input type="hidden" name="access_key" value="">
+
+            <!-- Nume -->
+            <div class="form-group">
+              <label>Numele dumneavoastră:</label>
+              <input type="text" class="form-control bg-secondary border-0 py-4 px-3" name="Name" required>
+            </div>
+
+            <!-- Telefon -->
+            <div class="form-group">
+              <label>Număr de telefon:</label>
+              <input type="tel" class="form-control bg-secondary border-0 py-4 px-3" name="Phone" placeholder="Ex: 07xxxxxxxx" required>
+            </div>
+
+            <!-- Participare nuntă -->
+            <div class="form-group">
+              <label>Veți participa la nuntă?</label><br>
+              <input type="radio" name="Attendance" value="Da" required onclick="toggleForm(true)"> Da, cu drag!<br>
+              <input type="radio" name="Attendance" value="Nu" onclick="toggleForm(false)"> Din păcate, nu pot participa.
+            </div>
+
+            <!-- Restul formularului -->
+            <div id="rest-of-form" style="display: none;">
+
+              <!-- Însoțitori -->
+              <div class="form-group">
+                <label>Veți fi însoțit(ă)?</label><br>
+                <input type="radio" name="Accompanied" value="Nu" onclick="hideAccompanists()"> Nu<br>
+                <input type="radio" name="Accompanied" value="Da" onclick="showAccompanists()"> Da – Câte persoane vă vor însoți?
+              </div>
+
+              <div id="accompanists-details" style="display: none;">
+                <div class="form-group">
+                  <input type="number" min="0" class="form-control bg-secondary border-0 py-4 px-3" name="Num_Adults" placeholder="Număr de adulți">
+                </div>
+                <div class="form-group">
+                  <input type="number" min="0" class="form-control bg-secondary border-0 py-4 px-3" name="Num_Children" placeholder="Număr de copii">
+                </div>
+                <div class="form-group">
+                  <label>Numele persoanelor care vă însoțesc:</label>
+                  <textarea id="accompanists_names" class="form-control bg-secondary border-0 py-4 px-3" name="Accompanists_Names" placeholder="Nume prenume, relație..."></textarea>
+                </div>
+              </div>
+
+              <!-- Preferințe meniu -->
+              <div class="form-group mt-4">
+                <label>Preferințe meniu pentru nuntă:</label><br>
+                <input type="radio" name="Menu_Preference" value="Standard" checked> Meniu standard<br>
+                <input type="radio" name="Menu_Preference" value="Vegetarian"> Meniu vegetarian<br>
+                <input type="radio" name="Menu_Preference" value="Vegan"> Meniu vegan<br>
+                <input type="radio" name="Menu_Preference" value="Fara_Gluten"> Fără gluten<br>
+                <input type="radio" name="Menu_Preference" value="Alta"> Altceva (specificați mai jos)
+              </div>
+
+              <div class="form-group mt-2">
+                <textarea class="form-control bg-secondary border-0 py-4 px-3" name="Menu_Details"
+                  placeholder="Detalii suplimentare despre meniu / alergii"></textarea>
+              </div>
+
+              <!-- Meniu copii -->
+              <div id="children-menu-section" style="display: none;">
+                <div class="form-group mt-4">
+                  <label>Pentru copii (dacă există):</label><br>
+                  <input type="radio" name="Children_Menu" value="Copii"> Meniu copii<br>
+                  <input type="radio" name="Children_Menu" value="Adulti"> Meniu adulți<br>
+                  <input type="radio" name="Children_Menu" value="Alta"> Altceva
+                </div>
+                <div class="form-group">
+                  <textarea class="form-control bg-secondary border-0 py-4 px-3" name="Children_Menu_Details"
+                    placeholder="Detalii meniu copii"></textarea>
+                </div>
+              </div>
+
+              <!-- CAZARE -->
+              <div class="form-group mt-4">
+                <label>Aveți nevoie de cazare?</label><br>
+                <input type="radio" name="Accommodation" value="Nu" checked> Nu<br>
+                <input type="radio" name="Accommodation" value="Da"> Da<br>
+              </div>
+
+              <div class="form-group mt-2">
+                <textarea class="form-control bg-secondary border-0 py-4 px-3" name="Accommodation_Details"
+                  placeholder="Detalii cazare (număr persoane, nopți etc.)"></textarea>
+              </div>
+
+              <!-- Comentarii -->
+              <div class="form-group mt-4">
+                <label>Comentarii sau un gând frumos pentru miri:</label>
+                <textarea class="form-control bg-secondary border-0 py-4 px-3" name="Comments"></textarea>
+              </div>
+
+            </div>
+
+            <!-- Submit -->
+            <div class="form-group mt-5 text-center">
+              <input type="submit" value="Trimite răspunsul" class="btn btn-primary font-weight-bold py-3 px-5">
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleForm(show) {
+  document.getElementById('rest-of-form').style.display = show ? 'block' : 'none';
+  if (!show) {
+    document.getElementById('accompanists-details').style.display = 'none';
+    document.getElementById('children-menu-section').style.display = 'none';
+  }
+}
+
+function showAccompanists() {
+  document.getElementById('accompanists-details').style.display = 'block';
+  checkChildren();
+}
+
+function hideAccompanists() {
+  document.getElementById('accompanists-details').style.display = 'none';
+  document.getElementById('accompanists_names').value = '';
+  document.getElementById('children-menu-section').style.display = 'none';
+}
+
+function checkChildren() {
+  const numChildrenInput = document.querySelector('input[name="Num_Children"]');
+  const childrenSection = document.getElementById('children-menu-section');
+
+  if (numChildrenInput) {
+    numChildrenInput.addEventListener('input', function() {
+      const num = parseInt(this.value) || 0;
+      childrenSection.style.display = (num > 0) ? 'block' : 'none';
+    });
+
+    const currentValue = parseInt(numChildrenInput.value) || 0;
+    childrenSection.style.display = (currentValue > 0) ? 'block' : 'none';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  toggleForm(false);
+});
+</script>
+
+
+
+
+
+
+
+
+  <div class="container py-5" id="poze"> 
+    <div class="section-title position-relative text-center">
+        <h1 class="font-primary display-4" style="font-size: 1.5rem; text-transform: uppercase; letter-spacing: 3px; color: #d89727;">Poze de nuntă</h1>
+        <i class="far fa text-dark"></i>
+    </div>
+    
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center josefin-text">
+            <p class="josefin-text1" style="font-size: 20px;">Nu avem încă fotografii de la nuntă de împărtășit, dar imediat ce vor fi disponibile, le vom posta aici.</p>
+<p class="josefin-text1" style="font-size: 20px;">De asemenea, vă încurajăm să ne trimiteți fotografiile voastre. Vă rugăm să folosiți această pagină pentru a încărca poze și a ne ajuta să retrăim evenimentul prin ochii voștri!</p>
+
+            <!-- Photo upload form -->
+            <form action="upload.php" method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="photoUpload" class="form-label" style="font-size: 20px;">Alege poze</label>
+                    <input type="file" class="form-control" id="photoUpload" name="photos[]" multiple required>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Încarcă pozele" class="btn btn-primary font-weight-bold py-3 px-5">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<script>
+    function showDetails() {
+        document.getElementById("attending-details").style.display = "block";
+    }
+
+    function hideDetails() {
+        document.getElementById("attending-details").style.display = "none";
+        hidePlusOne();
+        hideKids();
+    }
+
+    function showPlusOne() {
+        document.getElementById("plus-one-details").style.display = "block";
+    }
+
+    function hidePlusOne() {
+        document.getElementById("plus-one-details").style.display = "none";
+    }
+
+    function showKids() {
+        document.getElementById("kids-count").style.display = "block";
+    }
+
+    function hideKids() {
+        document.getElementById("kids-count").style.display = "none";
+    }
+</script>
+
+        
+
+
+    
+    
+                        
+
+
+    <script type="text/javascript"
+  src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+
+
+<br><br><br>
+
+    
+    <!-- RSVP End -->
+ 
+            
+            
+            
+
+    <!-- Footer Start -->
+  <div class="container-fluid bg-dark text-white py-5" id="contact" style="margin-top: 90px;">
+    <div class="container text-center py-5">
+        <div class="section-title position-relative text-center">
+            <h1 class="font-primary display-3" style="text-transform: uppercase; letter-spacing: 3px; color: #d89727; font-size:1.5rem;">Contact</h1>
+            <i class="far fa text-white"></i>
+        </div>
+        
+        <p class="text-white josefin-text1 mb-5" >
+            Pentru confirmare directă sau orice întrebare, suntem la un mesaj sau un telefon distanță.
+        </p>
+
+        <!-- Contacte - afișate în rânduri, responsive -->
+        <div class="row justify-content-center gy-4 josefin-text1">
+            <!-- DIANA -->
+            <div class="col-12 col-sm-6 col-md-3 text-center">
+                <p class="text-white mb-1"><strong>DIANA</strong></p>
+                <p class="text-white fs-5 mb-0">0744409438</p>
+            </div>
+
+            <!-- ALEX -->
+            <div class="col-12 col-sm-6 col-md-3 text-center">
+                <p class="text-white mb-1"><strong>ALEX</strong></p>
+                <p class="text-white fs-5 mb-0">0722563929</p>
+            </div>
+            
+            
+             
+    </div>
+
+
+
+
+
+
+ 
+            <!-- Familia Danceanu -->
+          
+        </div>
+        <img 
+  src="img/up.png" 
+  alt="Descriere imagine" 
+  class="responsiveup1"
+/>
+<br>
+<div class="d-flex justify-content-center py-4">
+                
+                 <div class="d-flex justify-content-center py-4">
+                <div class="switch">
+                    <input id="language-toggle" class="check-toggle check-toggle-round-flat" type="checkbox">
+                    <label for="language-toggle"></label>
+                    <span class="on">RO</span>
+                    <span class="off">EN</span>
+                </div>
+            </div>
+
+        <!-- Opțional: mic text de jos -->
+      
+    </div>
+</div>
+
+        <!-- Language switch -->
+    
+</div>
+ <script>
+        document.getElementById('language-toggle').addEventListener('change', function() {
+            if (this.checked) {
+                // Dacă checkbox-ul este bifat, redirecționează la pagina în engleză
+                window.location.href = "en.html";  // înlocuiește cu link-ul dorit
+            } else {
+                // Dacă checkbox-ul nu este bifat, redirecționează la pagina în română
+                window.location.href = "index.html";  // înlocuiește cu link-ul dorit
+            }
+        });
+    </script>
+   
+    
+    <!-- Footer End -->
+
+
+    <!-- Scroll to Bottom -->
+   
+
+    <!-- Back to Top -->
+<style>
+   #musicToggleBtn {
+    position: fixed;
+    bottom: 15px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #d89727;           /* contur albastru */
+    background: transparent;              /* fără fundal plin */
+    color: #d89727;                       /* culoare iconiță = aceeași cu conturul */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    z-index: 1;
+    text-decoration: none;
+    transition: all 0.25s ease;
+ 
+}
+
+
+
+/* Opțional: efect de "pulse" când muzica cântă */
+#musicToggleBtn.is-playing {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+
+  </style>
+
+
+
+  <audio id="bgMusic" loop>
+    <source src="img/muzicadia.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- BUTONUL NOSTRU -->
+  <a href="#" id="musicToggleBtn">
+    <i class="fas fa-play" id="musicIcon"></i>
+  </a>
+
+  <script>
+const music = document.getElementById('bgMusic');
+const musicIcon = document.getElementById('musicIcon');
+const toggleBtn = document.getElementById('musicToggleBtn');
+
+function updateIcon() {
+    if (!musicIcon) return;
+   
+    if (music.paused || music.ended) {
+        musicIcon.classList.remove('fa-pause');
+        musicIcon.classList.add('fa-play');
+    } else {
+        musicIcon.classList.remove('fa-play');
+        musicIcon.classList.add('fa-pause');
+    }
+}
+
+function tryAutoplay() {
+    // Deja redă → ieșim
+    if (!music.paused && !music.ended) return Promise.resolve(true);
+    
+    // Încercăm să pornim
+    return music.play()
+        .then(() => {
+            updateIcon();
+            return true;
+        })
+        .catch(() => false);
+}
+
+// Strategie agresivă de pornire automată (modificată să evite conflictul cu butonul)
+async function aggressiveAutoplay() {
+    // 1. Încercare imediată (multe desktop-uri încă permit)
+    if (await tryAutoplay()) return;
+
+    // 2. Așteptăm orice fel de interacțiune minimă, dar cu check pentru buton
+    const events = ['click', 'touchstart', 'touchend', 'pointerdown', 'keydown'];
+   
+    const handler = async (e) => {
+        // Dacă evenimentul vine de la butonul nostru sau de la un copil al lui → ignorăm aici
+        if (e.target.closest('#musicToggleBtn')) return;
+        
+        const success = await tryAutoplay();
+        if (success) {
+            // Curățăm toți listener-ii odată ce am reușit
+            events.forEach(ev => document.removeEventListener(ev, handler));
+        }
+    };
+    
+    events.forEach(ev => {
+        document.addEventListener(ev, handler, { passive: true });
+    });
+    
+    // Bonus: încercăm din nou după o mică întârziere (unele browsere mobile întârzie decizia)
+    setTimeout(tryAutoplay, 400);
+}
+
+// Pornim strategia agresivă
+aggressiveAutoplay();
+
+// Butonul de toggle - control manual (cel mai sigur, cu blocare extra pentru propagare)
+if (toggleBtn) {
+    toggleBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();  // Blochează și alți listeneri pe același element
+        
+        if (music.paused || music.ended) {
+            music.play().catch(() => {});
+        } else {
+            music.pause();
+        }
+        updateIcon();
+    });
+}
+
+// Sincronizare completă
+music.addEventListener('play', updateIcon);
+music.addEventListener('pause', updateIcon);
+music.addEventListener('ended', () => {
+    updateIcon();
+    // Dacă vrei loop + să arate play după terminare → scoate linia de mai jos
+    // music.currentTime = 0; music.play().catch(()=>{});
+});
+  </script>
+    
+   
+   
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/isotope/isotope.pkgd.min.js"></script>
+    <script src="lib/lightbox/js/lightbox.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+    <script src="js/countdown.js"></script>
+</body>
+
+</html>
