@@ -22,16 +22,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600&display=swap" rel="stylesheet"> 
 
     <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/csns/all.min.css" rel="stylesheet">
 
     <!-- Libraries Stylesheet -->
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="sctylesheet">
     <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
 
     <!-- Customized Bootstrap Stylesheet -->
     <link href="css/styleevent.css" rel="stylesheet">
-    <link href="scss/countdown.scss" rel="stylesheet">
-    <link href="css/styleevent.css.map" rel="stylesheet">
 </head>
 
 <body data-spy="scroll" data-target=".navbar" data-offset="51">
@@ -201,50 +197,7 @@
 
 
 
-<img src="img/fundaldia.jpeg" class="fallback-img" id="fallback-img">
 <!-- Overlay întunecat --> <div class="video-overlay"></div>
-
-<script>
-(function(){
-    const video = document.getElementById('bg-video');
-    const fallback = document.getElementById('fallback-img');
-
-    // Încearcă să pornești video-ul
-    video.play().catch(() => {
-        // Dacă nu merge autoplay, arată imaginea
-        fallback.style.display = 'block';
-        video.style.display = 'none';
-    });
-
-    // Dacă video-ul poate fi redat, ascunde fallback
-    video.addEventListener('canplay', () => {
-        fallback.style.display = 'none';
-        video.style.display = 'block';
-        video.playbackRate = 0.8;
-    });
-})();
-</script>
-
-<script>
-    // JavaScript pentru efectul de parallax
-    window.addEventListener('scroll', function() {
-        let scrollPosition = window.scrollY;
-
-        // Modifică poziția și dimensiunea palmierilor
-        let palmierLeft = document.getElementById('palmier-left');
-        let palmierRight = document.getElementById('palmier-right');
-
-        // Dimensiunea scade odată cu scroll-ul
-        let scaleFactor = 1.0 - scrollPosition / 1000;
-        if (scaleFactor < 0.5) scaleFactor = 0.5; // Limita minimă
-
-        // Palmierii se îndepărtează de centru
-        let translateX = scrollPosition / 3;
-
-        palmierLeft.style.transform = `translateY(-50%) translateX(-${translateX}px) scale(${scaleFactor})`;
-        palmierRight.style.transform = `translateY(-50%) translateX(${translateX}px) scale(${scaleFactor})`;
-    });
-</script>
 
 <div class="fundal" style="object-fit: cover;"></div>
 
@@ -466,63 +419,27 @@ html {
 </style>
 
 <script>
-    // === PRELOADER + VIDEO (funcționează peste tot) ===
+    // === PRELOADER ===
     (function(){
-        const preloader   = document.getElementById('preloader');
-        const video       = document.getElementById('bg-video');
-        const preloaderImg = new Image();
-        preloaderImg.src = 'img/preloaderpalmiul1.jpg';
-
+        const preloader = document.getElementById('preloader');
+        let hidden = false;
         function hidePreloader(){
+            if (hidden) return;
+            hidden = true;
             preloader.classList.add('hide');
             setTimeout(() => {
                 preloader.style.display = 'none';
                 document.body.style.overflow = 'auto';
             }, 1200);
         }
-
-        // Când imaginea de preloader e gata
-        preloaderImg.onload = function(){
-            // Pornim video-ul (obligatoriu pe mobil)
-            video.play().catch(() => {}); // ignorăm eroarea dacă e blocat autoplay
-            video.playbackRate = 0.8;     // 20% mai lent
-
-            // Ascundem preloader-ul după minim 1.8s (să se vadă frumos)
-            setTimeout(hidePreloader, 800);
-        };
-
-        // Dacă imaginea e deja în cache
-        if(preloaderImg.complete){
-            video.play().catch(() => {});
-            video.playbackRate = 0.8;
-            setTimeout(hidePreloader, 800);
-        }
-
-        // Click/tap = sare peste preloader instant
-        preloader.addEventListener('click', () => {
-            video.play().catch(() => {});
-            hidePreloader();
-        });
-
-        // Backup absolut: niciodată nu rămâne blocat
+        // Hide once the page has loaded (short pause so it is seen)
+        if (document.readyState === 'complete') setTimeout(hidePreloader, 800);
+        else window.addEventListener('load', () => setTimeout(hidePreloader, 800));
+        // Click/tap skips it instantly
+        preloader.addEventListener('click', hidePreloader);
+        // Never stays stuck
         setTimeout(hidePreloader, 3000);
     })();
-
-    // === PARALLAX PALMIERI ===
-    window.addEventListener('scroll', function(){
-        let s = window.scrollY;
-        let left  = document.getElementById('palmier-left');
-        let right = document.getElementById('palmier-right');
-        let scale = Math.max(0.5, 1 - s/1000);
-        let move  = s/3;
-        left.style.transform  = `translateY(-50%) translateX(-${move}px) scale(${scale})`;
-        right.style.transform = `translateY(-50%) translateX(${move}px) scale(${scale})`;
-    });
-    
-    video.load(); // încarcă imediat video-ul
-video.addEventListener('canplaythrough', () => {
-    video.play().catch(() => {});
-});
 </script>
 
                                 <span></span>
@@ -634,7 +551,7 @@ video.addEventListener('canplaythrough', () => {
 
 <script>
     function updateCountdown() {
-        const weddingDate = new Date("2026-04-25T12:00:00").getTime();
+        const weddingDate = new Date("2026-04-25T12:00:00+03:00").getTime();
         const now = new Date().getTime();
         let timeLeft = weddingDate - now;
         if (timeLeft <= 0) {
@@ -754,7 +671,7 @@ video.addEventListener('canplaythrough', () => {
 <br><br><br>
 
 
-<img 
+<img loading="lazy" 
   src="img/datadoa.png" 
   alt="Descriere imagine" 
   class="responsive"
@@ -812,15 +729,15 @@ Vă mulțumim că faceți parte din povestea noastră și sperăm să ne distră
     <button class="carousel-btn prev">&#10094;</button>
 
     <div class="carousel-track">
-        <img src="img/mar123.jpg" alt="">
-        <img src="img/mar5.JPG" alt="">
-        <img src="img/mar3.JPG" alt="">
-         <img src="img/mar2.jpg" alt="">
+        <img src="img/mar123.jpg" alt="" loading="lazy">
+        <img src="img/mar5.JPG" alt="" loading="lazy">
+        <img src="img/mar3.JPG" alt="" loading="lazy">
+         <img src="img/mar2.jpg" alt="" loading="lazy">
           
-           <img src="img/mar4.JPG" alt="">
+           <img src="img/mar4.JPG" alt="" loading="lazy">
             
-             <img src="img/mar6.jpg" alt="">
-         <img src="img/mar7.jpg" alt="">
+             <img src="img/mar6.jpg" alt="" loading="lazy">
+         <img src="img/mar7.jpg" alt="" loading="lazy">
          
             
        
@@ -991,12 +908,12 @@ prevBtn.addEventListener('click', () => {
 
               </div>
               
-              <img 
+              <img loading="lazy" 
   src="img/teatrudia.jpeg" 
   alt="Descriere imagine" 
   class="responsive"
 /> <br><br>
- <iframe 
+ <iframe loading="lazy"
 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2807.8084196084674!2d27.970587876795157!3d45.27188334624916!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b729c2098b790b%3A0xa1df84db683a310!2zVGVhdHJ1bCDigJ5NYXJpYSBGaWxvdHRp4oCd!5e0!3m2!1sro!2sro!4v1768300206546!5m2!1sro!2sro" 
 allowfullscreen="" 
 loading="lazy" 
@@ -1013,12 +930,12 @@ Biserica „Sf. Nicolae”
 
               </div>
              
-              <img 
+              <img loading="lazy" 
   src="img/bisericadia1.jpeg" 
   alt="Descriere imagine" 
   class="responsive"
 /> <br><br>
-  <iframe 
+  <iframe loading="lazy"
 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2807.987347262677!2d27.969567976794835!3d45.26826654648965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b729ebc29da96d%3A0xf070418a892043e5!2sBiserica%20%22Sf%C3%A2ntul%20Nicolae%22%20Br%C4%83ila!5e0!3m2!1sro!2sro!4v1768300234346!5m2!1sro!2sro" 
 allowfullscreen="" 
 loading="lazy" 
@@ -1036,12 +953,12 @@ referrerpolicy="no-referrer-when-downgrade">
 
               </div>
              
-              <img 
+              <img loading="lazy" 
   src="img/restaurantdia.jpeg" 
   alt="Descriere imagine" 
   class="responsive"
 /> <br><br>
-  <iframe 
+  <iframe loading="lazy"
 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11230.087491813438!2d27.95974607504845!3d45.27767505907875!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b729ad1df6f1bd%3A0x7e74f80f0b793104!2sPalace%20by%20Orient%20-%20Salon%20de%20evenimente%20%C8%99i%20piscin%C4%83%20Br%C4%83ila!5e0!3m2!1sro!2sro!4v1768300288096!5m2!1sro!2sro" 
 allowfullscreen="" 
 loading="lazy" 
@@ -1227,8 +1144,7 @@ width: 100%; /* 100% pe mobil */
     <div class="row justify-content-center">
       <div class="col-lg-8">
         <div class="text-left josefin-text1">
-          <form id="rsvp-form" action="submit.php" method="POST">
-            <input type="hidden" name="access_key" value="">
+          <form id="rsvp-form">
 
             <!-- Nume -->
             <div class="form-group">
@@ -1392,11 +1308,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <p class="josefin-text1" style="font-size: 20px;">De asemenea, vă încurajăm să ne trimiteți fotografiile voastre. Vă rugăm să folosiți această pagină pentru a încărca poze și a ne ajuta să retrăim evenimentul prin ochii voștri!</p>
 
             <!-- Photo upload form -->
-            <form action="upload.php" method="post" enctype="multipart/form-data">
-                <div class="mb-3">
-                    <label for="photoUpload" class="form-label" style="font-size: 20px;">Alege poze</label>
-                    <input type="file" class="form-control" id="photoUpload" name="photos[]" multiple required>
-                </div>
+            <form id="photos-form">
                 <div class="form-group">
                     <input type="submit" value="Încarcă pozele" class="btn btn-primary font-weight-bold py-3 px-5">
                 </div>
@@ -1500,8 +1412,8 @@ document.addEventListener('DOMContentLoaded', function() {
             <!-- Familia Danceanu -->
           
         </div>
-        <img 
-  src="img/up.png" 
+        <img loading="lazy" 
+  src="img/up.webp" 
   alt="Descriere imagine" 
   class="responsiveup1"
 />
@@ -1687,7 +1599,60 @@ music.addEventListener('ended', () => {
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
-    <script src="js/countdown.js"></script>
+
+<!-- Forms → open an email in the visitor's mail app -->
+<script>
+(function(){
+    const TO = 'atatomir5@gmail.com';
+    const T = {rsvpSubject: 'Confirmare nuntă', photoSubject: 'Poze de la nuntă', photoBody: 'Vă trimitem pozele noastre de la nuntă (atașate).\n\n'};
+
+    function openMail(subject, body) {
+        window.location.href = 'mailto:' + TO +
+            '?subject=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent(body);
+    }
+
+    // Text shown next to a radio button (e.g. "Da, cu drag!")
+    function radioText(r) {
+        let n = r.nextSibling, t = '';
+        while (n && !(n.nodeName === 'BR' || n.nodeName === 'INPUT')) { t += n.textContent; n = n.nextSibling; }
+        return t.trim() || r.value;
+    }
+
+    // Question for a field: the <label> of its form-group, else its placeholder
+    function question(el) {
+        const g = el.closest('.form-group');
+        const l = g && g.querySelector('label');
+        return (l && l.textContent.trim().replace(/:$/, '')) || el.placeholder || el.name;
+    }
+
+    const rsvp = document.getElementById('rsvp-form');
+    if (rsvp) rsvp.addEventListener('submit', function(e){
+        e.preventDefault();
+        const lines = [], seen = new Set();
+        for (const el of rsvp.elements) {
+            if (!el.name || el.type === 'hidden' || el.type === 'submit') continue;
+            if (el.offsetParent === null) continue;            // skip parts of the form that are hidden
+            if (el.type === 'radio') {
+                if (seen.has(el.name)) continue;
+                seen.add(el.name);
+                const c = rsvp.querySelector('input[name="' + el.name + '"]:checked');
+                if (c) lines.push(question(el) + ': ' + radioText(c));
+            } else if (el.value.trim()) {
+                lines.push(question(el) + ': ' + el.value.trim());
+            }
+        }
+        const name = rsvp.elements['Name'].value.trim();
+        openMail(T.rsvpSubject + ' - ' + name, lines.join('\n\n'));
+    });
+
+    const photos = document.getElementById('photos-form');
+    if (photos) photos.addEventListener('submit', function(e){
+        e.preventDefault();
+        openMail(T.photoSubject, T.photoBody);
+    });
+})();
+</script>
 </body>
 
 </html>

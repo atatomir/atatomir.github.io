@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diana & Alex · 25 aprilie 2026</title>
+<meta name="description" content="Invitație de nuntă · Diana & Alex · 25 aprilie 2026 · Brăila">
+<meta name="theme-color" content="#f8f2e8">
+<link rel="icon" href="../img/orange.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" as="image" href="img/envelope.webp">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width:769px)">
+<link rel="preload" as="image" href="img/hero-mobile.webp" media="(max-width:768px)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diana & Alex · 25 aprilie 2026">
+<meta property="og:description" content="Invitație de nuntă · Brăila">
+<meta property="og:image" content="https://atatomir.com/nunta/new/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --paper:#f8f2e8;
+  --paper-2:#f1e7d8;
+  --card:#fffdf9;
+  --ink:#2b3a52;
+  --ink-soft:#56657c;
+  --line:#e2d5c1;
+  --citrus:#d9822b;
+  --citrus-deep:#b5641a;
+  --gold:#c9973a;
+  --sky:#7fa3c2;
+  --serif:"Cormorant Garamond", "Cormorant", Georgia, serif;
+  --sans:"Jost", "Helvetica Neue", Arial, sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--paper);
+  font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--citrus);outline-offset:3px}
+
+/* ---------- shared bits ---------- */
+.amp{
+  display:inline-block;width:.78em;height:.78em;vertical-align:-.06em;margin:0 .18em;
+  background:currentColor;
+  -webkit-mask:url(../img/and.svg) center/contain no-repeat;mask:url(../img/and.svg) center/contain no-repeat;
+}
+.kicker{font-family:var(--sans);font-weight:400;font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--citrus-deep)}
+.title{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,5.5vw,3.6rem);line-height:1.1;letter-spacing:.01em;color:var(--ink)}
+.branch{width:150px;margin:20px auto 0}
+.section{padding:clamp(80px,12vw,140px) 24px}
+.wrap{max-width:1080px;margin:0 auto}
+.narrow{max-width:680px;margin:0 auto}
+.head{text-align:center;margin-bottom:clamp(40px,6vw,64px)}
+.head .title{margin-top:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 34px;border-radius:999px;border:1px solid var(--citrus);
+  background:var(--citrus);color:#fff;text-decoration:none;cursor:pointer;
+  font-family:var(--sans);font-weight:400;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;
+  transition:background .3s,transform .3s var(--ease),box-shadow .3s;
+  box-shadow:0 8px 24px -10px rgba(181,100,26,.55);
+}
+.btn:hover{background:var(--citrus-deep);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--citrus-deep);box-shadow:none}
+.btn.ghost:hover{background:var(--citrus);color:#fff}
+
+/* reveal on scroll (only when JS runs) */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- envelope intro ---------- */
+#envelope{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+  background:#c9a088 url(img/envelope.webp) center/cover no-repeat;
+  transition:transform 1.3s var(--ease),opacity 1.3s var(--ease);
+}
+#envelope.open{transform:translateY(-100%);opacity:.6;pointer-events:none}
+#envelope.gone{display:none}
+.envelope-hint{
+  position:absolute;left:0;right:0;bottom:max(12vh,80px);text-align:center;
+  color:#fff8ee;text-shadow:0 1px 12px rgba(80,40,20,.45);
+}
+.envelope-hint .names{animation:fadeUp 1s var(--ease) both .2s;font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:300;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- top bar ---------- */
+#bar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px clamp(16px,4vw,40px);
+  transition:background .4s,box-shadow .4s,color .4s;color:#fff;
+}
+#bar.solid{background:rgba(248,242,232,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.mono{font-family:var(--serif);font-size:1.35rem;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+.mono .amp{color:var(--citrus)}
+#bar:not(.solid) .mono .amp{color:#fff}
+.links{display:flex;gap:clamp(14px,2.4vw,30px);list-style:none}
+.links a{text-decoration:none;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;padding:6px 0;position:relative;opacity:.85}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transition:transform .35s var(--ease)}
+.links a:hover::after,.links a.active::after{transform:scaleX(1)}
+.links a.active{opacity:1}
+.lang{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:2px;border:1px solid rgba(255,255,255,.45);border-radius:999px;overflow:hidden;
+  background:rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .4s,background .4s}
+.lang::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;background:rgba(255,255,255,.26);transition:transform .45s var(--ease),background .4s}
+#bar.solid .lang,#bar.menu-open .lang{border-color:var(--line);background:transparent}
+#bar.solid .lang::before,#bar.menu-open .lang::before{background:var(--ink)}
+.lang[data-active="en"]::before{transform:translateX(100%)}
+.lang button{position:relative;z-index:1;background:none;border:0;padding:4px 11px;font-size:.7rem;letter-spacing:.16em;cursor:pointer;opacity:.7;transition:color .45s var(--ease),opacity .45s}
+.lang button[aria-pressed="true"]{opacity:1}
+#bar.solid .lang button[aria-pressed="true"],#bar.menu-open .lang button[aria-pressed="true"]{color:#fff}
+/* language change: text fades out, swaps, fades back in */
+[data-i18n],[data-i18n-html]{transition:opacity .22s ease}
+body.swapping [data-i18n],body.swapping [data-i18n-html]{opacity:0}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;width:34px;height:34px;position:relative}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{position:absolute;left:6px;right:6px;height:1px;background:currentColor;content:"";transition:transform .3s}
+.menu-btn span{top:17px}.menu-btn span::before{top:-7px;left:0;right:0}.menu-btn span::after{top:7px;left:0;right:0}
+.bar-right{display:flex;align-items:center;gap:14px}
+@media (max-width:820px){
+  .menu-btn{display:block}
+  .links{
+    position:fixed;inset:0 0 auto 0;top:62px;flex-direction:column;gap:0;
+    background:rgba(248,242,232,.98);color:var(--ink);padding:10px 24px 24px;
+    box-shadow:0 20px 40px -20px rgba(43,58,82,.25);
+    transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);
+  }
+  .links a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:.8rem}
+  .links a::after{display:none}
+  #bar.menu-open .links{opacity:1;transform:none;pointer-events:auto}
+  #bar.menu-open{background:rgba(248,242,232,.98);color:var(--ink)}
+  #bar.menu-open .mono .amp{color:var(--citrus)}
+}
+
+/* ---------- hero ---------- */
+#hero{
+  position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;
+  padding:110px 24px 90px;
+}
+.hero-bg{position:absolute;inset:0;background:url(img/hero.webp) center/cover no-repeat;transform:scale(1.08)}
+.hero-bg.zoom{animation:kenburns 18s var(--ease) forwards}
+@keyframes kenburns{to{transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:768px){.hero-bg{background-image:url(img/hero-mobile.webp)}}
+#hero::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse 60% 45% at 50% 52%,rgba(20,28,44,.38),transparent 75%),
+  linear-gradient(180deg,rgba(20,28,44,.5) 0%,rgba(20,28,44,.12) 38%,rgba(20,28,44,.6) 100%)}
+.hero-in{position:relative;z-index:1}
+.hero-in .kicker{color:#ffe9c9}
+.hero-names{
+  font-family:var(--serif);font-weight:300;text-transform:uppercase;
+  font-size:clamp(3.1rem,11vw,8rem);line-height:1;letter-spacing:.08em;margin:22px 0 26px;
+  text-shadow:0 2px 30px rgba(10,20,40,.35);
+}
+.hero-names .amp{width:.62em;height:.62em;vertical-align:.02em;margin:0 .12em}
+@media (max-width:560px){.hero-names{display:flex;flex-direction:column;align-items:center}.hero-names .amp{margin:.08em 0;width:.56em;height:.56em}}
+.hero-date{display:inline-flex;align-items:center;gap:18px;font-family:var(--serif);font-size:clamp(1.25rem,2.6vw,1.6rem);letter-spacing:.2em;text-transform:uppercase}
+.hero-date i{width:46px;height:1px;background:rgba(255,255,255,.7)}
+@media (max-width:560px){.hero-date{gap:12px}.hero-date i{width:22px}}
+.scroll-cue{position:absolute;left:50%;bottom:28px;z-index:1;transform:translateX(-50%);width:26px;height:42px;border:1px solid rgba(255,255,255,.7);border-radius:14px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cue 2s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* ---------- invitation ---------- */
+#invitatie{background:
+  radial-gradient(1200px 500px at 50% 0%,rgba(255,255,255,.65),transparent 70%),var(--paper)}
+.card{
+  position:relative;max-width:640px;margin:0 auto;text-align:center;
+  background:var(--card);padding:clamp(40px,7vw,72px) clamp(24px,6vw,64px);
+  border:1px solid var(--line);border-radius:4px;
+  box-shadow:0 40px 80px -50px rgba(43,58,82,.35);
+}
+.card::before{content:"";position:absolute;inset:10px;border:1px solid var(--line);border-radius:2px;pointer-events:none}
+.crest{width:min(210px,52%);margin:0 auto 18px;mix-blend-mode:multiply}
+.card .italic{font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.55;color:var(--ink-soft)}
+.card-names{font-family:var(--serif);font-weight:400;text-transform:uppercase;color:var(--gold);font-size:clamp(2.2rem,6vw,3.3rem);letter-spacing:.12em;margin:18px 0 14px;line-height:1.1}
+.card-names .amp{color:var(--gold)}
+.card .godparents{margin-top:16px}
+.card .nasi{margin-top:6px;font-family:var(--serif);font-size:1.25rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.card-date{margin:26px 0 6px;font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.2rem);letter-spacing:.14em;color:var(--citrus-deep);text-transform:uppercase}
+.card .closing{margin-top:26px}
+
+/* ---------- countdown ---------- */
+#countdown{padding:clamp(70px,10vw,110px) 24px;background:var(--ink);color:#f6efe4;text-align:center;position:relative;overflow:hidden}
+#countdown .kicker{color:#f2b26f}
+.cd{position:relative;display:flex;justify-content:center;margin-top:26px}
+.cd div{padding:0 clamp(14px,4vw,44px);border-left:1px solid rgba(246,239,228,.2)}
+.cd div:first-child{border-left:0}
+.cd b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,8vw,5rem);line-height:1;font-variant-numeric:tabular-nums}
+.cd small{display:block;margin-top:10px;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
+
+/* ---------- schedule ---------- */
+#program{background:var(--paper-2)}
+.timeline{position:relative;max-width:980px;margin:0 auto}
+.timeline::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(var(--line),var(--citrus) 50%,var(--line))}
+.event{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-bottom:84px}
+.event:last-child{margin-bottom:0}
+.event::before{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--paper-2);border:1px solid var(--citrus);box-shadow:0 0 0 5px var(--paper-2)}
+.event figure{position:relative;width:100%;max-width:400px;justify-self:end;border-radius:200px 200px 4px 4px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -35px rgba(43,58,82,.5)}
+.event figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.event:hover figure img{transform:scale(1.04)}
+.event .txt{text-align:left}
+.event:nth-child(even) figure{order:2;justify-self:start}
+.event:nth-child(even) .txt{text-align:right}
+.event .step{font-size:.78rem;font-weight:400;letter-spacing:.32em;color:var(--citrus-deep);margin-bottom:10px}
+.event .time{font-family:var(--serif);font-size:2.8rem;font-weight:300;line-height:1;color:var(--citrus-deep);margin-bottom:4px}
+.event h3{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.2;margin:4px 0 6px}
+.event .venue{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--ink-soft)}
+.event .city{margin-top:4px;font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft)}
+.event .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.event:nth-child(even) .actions{justify-content:flex-end}
+.event .actions .btn{padding:11px 20px;font-size:.68rem}
+@media (max-width:760px){
+  .timeline::before{left:7px}
+  .event{grid-template-columns:1fr;gap:22px;padding-left:36px;margin-bottom:64px}
+  .event::before{left:7px;top:0;margin-top:0}
+  .event:nth-child(even) figure{order:0}
+  .event:nth-child(even) .txt{text-align:left}
+  .event:nth-child(even) .actions{justify-content:flex-start}
+  .event figure{aspect-ratio:4/3;border-radius:120px 120px 4px 4px}
+}
+
+/* ---------- story ---------- */
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,80px);align-items:center}
+.story-text p{margin-bottom:1.1em;color:var(--ink-soft)}
+.story-text p:first-child::first-letter{float:left;font-family:var(--serif);font-size:4.4rem;line-height:.82;padding:6px 10px 0 0;color:var(--citrus-deep)}
+.story-text p.thanks{font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.5;color:var(--ink);margin-top:1.4em}
+.story-photo{position:relative}
+.story-photo img{border-radius:4px;box-shadow:0 40px 70px -40px rgba(43,58,82,.55);aspect-ratio:4/5;object-fit:cover;width:100%}
+.story-photo .tag{
+  position:absolute;left:-22px;bottom:34px;background:var(--card);padding:14px 20px;border-radius:2px;
+  box-shadow:0 18px 40px -20px rgba(43,58,82,.45);font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1.3
+}
+.story-photo .tag small{display:block;font-family:var(--sans);font-style:normal;font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:var(--citrus-deep)}
+@media (max-width:860px){.story{grid-template-columns:1fr}.story-photo{max-width:440px;margin:0 auto}.story-photo .tag{left:12px}}
+
+.gallery{position:relative;margin-top:clamp(56px,8vw,90px)}
+.strip{overflow:hidden;padding:6px 0 10px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:16px;width:max-content;animation:marquee var(--dur,60s) linear infinite;animation-play-state:paused}
+.strip.run .track{animation-play-state:running}
+.strip.run:hover .track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(calc(-50% - 8px))}}
+.strip button{flex:0 0 auto;height:clamp(220px,30vw,340px);border:0;padding:0;background:none;cursor:zoom-in;border-radius:3px;overflow:hidden}
+.strip img{height:100%;width:auto;object-fit:cover;transition:transform .8s var(--ease)}
+.strip button:hover img{transform:scale(1.04)}
+#lightbox{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0}
+#lightbox::backdrop{background:rgba(20,26,38,.92)}
+#lightbox[open]{display:grid;place-items:center}
+#lightbox img{max-width:92vw;max-height:86vh;border-radius:3px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#lightbox .x,#lightbox .lb-prev,#lightbox .lb-next{position:fixed;background:none;border:0;color:#fff;cursor:pointer;font-size:2rem;line-height:1;padding:14px;opacity:.85}
+#lightbox .x{top:10px;right:14px}
+#lightbox .lb-prev{left:6px;top:50%;transform:translateY(-50%)}
+#lightbox .lb-next{right:6px;top:50%;transform:translateY(-50%)}
+
+/* ---------- RSVP ---------- */
+#rsvp{background:var(--paper-2)}
+.rsvp-intro{text-align:center;color:var(--ink-soft);margin:-24px auto 40px;max-width:520px}
+.rsvp-intro strong{font-weight:500;color:var(--ink)}
+form.rsvp{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(26px,5vw,52px);box-shadow:0 40px 80px -55px rgba(43,58,82,.4)}
+.group{padding:26px 0;border-top:1px solid var(--line)}
+.group:first-of-type{padding-top:0;border-top:0}
+#ifYes .group:first-of-type{padding-top:26px;border-top:1px solid var(--line)}
+@media (max-width:560px){.q small{display:block;margin:2px 0 0}}
+.q{display:block;font-family:var(--serif);font-size:1.35rem;font-weight:400;line-height:1.3;margin-bottom:14px;color:var(--ink)}
+.q small{font-family:var(--sans);font-size:.78rem;font-weight:300;color:var(--ink-soft);margin-left:6px}
+
+/* text inputs with a label that sits inside the box */
+.input{position:relative;margin-bottom:14px}
+.input:last-child{margin-bottom:0}
+.input input,.input textarea{
+  width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;
+  padding:24px 16px 9px;font-size:1rem;line-height:1.4;transition:border-color .25s,box-shadow .25s;resize:none;
+}
+.input textarea{min-height:92px;display:block}
+.input label{position:absolute;left:17px;top:17px;font-size:1rem;color:#8a93a3;pointer-events:none;transform-origin:left top;transition:transform .2s var(--ease),color .2s}
+.input input:focus,.input textarea:focus{outline:0;border-color:var(--citrus);box-shadow:0 0 0 3px rgba(217,130,43,.14)}
+.input input:focus+label,.input input:not(:placeholder-shown)+label,
+.input textarea:focus+label,.input textarea:not(:placeholder-shown)+label{transform:translateY(-10px) scale(.74);color:var(--citrus-deep)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two .input{margin-bottom:0}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+
+/* the big yes / no */
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice label{cursor:pointer;position:relative}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice span{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;
+  min-height:104px;padding:16px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;
+  font-family:var(--serif);font-size:1.25rem;line-height:1.2;transition:all .25s var(--ease)
+}
+.choice span::before{font-size:1.5rem;line-height:1;color:var(--citrus)}
+.choice label:first-child span::before{content:"✓"}
+.choice label:last-child span::before{content:"✕";font-size:1.2rem;color:#9aa3b2}
+.choice label:hover span{border-color:var(--citrus);transform:translateY(-1px)}
+.choice input:checked+span{border-color:var(--citrus);background:#fdf3e7;box-shadow:inset 0 0 0 1px var(--citrus)}
+.choice input:focus-visible+span{outline:2px solid var(--citrus);outline-offset:2px}
+
+/* small pills */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:.92rem;background:#fff;transition:all .2s}
+.chips label:hover span{border-color:var(--citrus)}
+.chips input:checked+span{background:var(--citrus);border-color:var(--citrus);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--citrus);outline-offset:2px}
+
+/* − 0 + counters */
+.counters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.counter{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px 10px 10px 16px}
+.counter .lbl{font-size:.95rem}
+.counter .ctl{display:flex;align-items:center;gap:6px}
+.counter button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.15rem;line-height:1;color:var(--ink);transition:all .2s}
+.counter button:hover:not(:disabled){border-color:var(--citrus);color:var(--citrus-deep)}
+.counter button:disabled{opacity:.35;cursor:default}
+.counter output{min-width:22px;text-align:center;font-family:var(--serif);font-size:1.4rem}
+@media (max-width:420px){.counters{grid-template-columns:1fr}}
+
+/* sections that slide open */
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease),opacity .35s;opacity:0}
+.more>div{overflow:hidden;min-height:0}
+.more.open{grid-template-rows:1fr;opacity:1}
+.more .inner{padding-top:14px}
+
+.err{display:none;margin-top:8px;font-size:.85rem;color:#b3412b}
+.bad .err{display:block}
+.bad input,.bad .choice span{border-color:#d9806b}
+.submit-row{text-align:center;padding-top:30px;border-top:1px solid var(--line)}
+.submit-row .btn{min-width:260px}
+@media (max-width:560px){.submit-row .btn{width:100%;min-width:0}}
+.sent{display:none;margin-top:22px;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--ink-soft)}
+.sent.show{display:block}
+
+/* ---------- photos & contact ---------- */
+#poze{text-align:center}
+#poze p{color:var(--ink-soft);max-width:560px;margin:0 auto 14px}
+#poze .btn{margin-top:22px}
+#poze .note{font-size:.85rem;margin-top:14px;opacity:.8}
+#contact{background:var(--ink);color:#f6efe4;text-align:center}
+#contact .title{color:#f6efe4}
+#contact .kicker{color:#f2b26f}
+#contact .lead{opacity:.8;max-width:520px;margin:0 auto 44px}
+.people{display:flex;justify-content:center;gap:clamp(20px,6vw,70px);flex-wrap:wrap}
+.person{text-decoration:none;padding:22px 34px;border:1px solid rgba(246,239,228,.2);border-radius:4px;min-width:220px;transition:border-color .3s,background .3s}
+.person:hover{border-color:#f2b26f;background:rgba(255,255,255,.04)}
+.person b{display:block;font-family:var(--serif);font-weight:400;font-size:1.6rem;letter-spacing:.18em}
+.person span{display:block;margin-top:4px;letter-spacing:.12em;opacity:.85}
+footer{background:var(--ink);color:#f6efe4;text-align:center;padding:0 24px 60px}
+footer img{width:220px;margin:0 auto 18px}
+footer p{font-family:var(--serif);font-size:1.3rem;letter-spacing:.14em}
+footer p .amp{color:#f2b26f}
+footer small{display:block;margin-top:6px;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+
+/* ---------- music ---------- */
+#music{
+  position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;
+  width:54px;height:54px;border-radius:50%;border:1px solid var(--citrus);background:rgba(255,253,249,.92);
+  color:var(--citrus-deep);cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 10px 30px -12px rgba(43,58,82,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+#music svg{width:20px;height:20px}
+#music .bars{display:none;gap:3px;align-items:flex-end;height:18px}
+#music .bars i{width:3px;background:currentColor;border-radius:2px;animation:eq 1s ease-in-out infinite}
+#music .bars i:nth-child(2){animation-delay:-.4s}#music .bars i:nth-child(3){animation-delay:-.7s}#music .bars i:nth-child(4){animation-delay:-.2s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+#music.playing .bars{display:flex}
+#music.playing svg{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .js .reveal{opacity:1;transform:none}
+  .strip{overflow-x:auto}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="locked">
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- ============ ENVELOPE ============ -->
+<div id="envelope">
+  <div class="envelope-hint">
+    <div class="names">Diana <span class="amp"></span> Alex</div>
+  </div>
+</div>
+
+<!-- ============ TOP BAR ============ -->
+<header id="bar">
+  <a class="mono" href="#hero">D<span class="amp"></span>A</a>
+  <ul class="links" id="links">
+    <li><a href="#invitatie" data-i18n="nav1">Invitația</a></li>
+    <li><a href="#program" data-i18n="nav2">Programul</a></li>
+    <li><a href="#poveste" data-i18n="nav3">Povestea</a></li>
+    <li><a href="#rsvp" data-i18n="nav4">Confirmare</a></li>
+    <li><a href="#poze" data-i18n="nav5">Fotografii</a></li>
+    <li><a href="#contact" data-i18n="nav6">Contact</a></li>
+  </ul>
+  <div class="bar-right">
+    <div class="lang" role="group" aria-label="Limba / Language">
+      <button type="button" data-lang="ro" aria-pressed="true"><span>RO</span></button>
+      <button type="button" data-lang="en" aria-pressed="false"><span>EN</span></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Meniu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-in">
+    <div class="kicker" data-i18n="heroKicker">Invitație de nuntă</div>
+    <h1 class="hero-names"><span>Diana</span><span class="amp" aria-label="și"></span><span>Alex</span></h1>
+    <div class="hero-date"><i></i><span data-i18n="date">25 aprilie 2026</span><i></i></div>
+  </div>
+  <a class="scroll-cue" href="#invitatie" aria-label="Scroll"></a>
+</section>
+
+<!-- ============ INVITATION ============ -->
+<section class="section" id="invitatie">
+  <div class="card reveal">
+    <img class="crest" src="img/crest.webp" alt="D & A" width="480" height="480">
+    <p class="italic" data-i18n-html="inv1">Cu bucurie, recunoștință și credință,<br>alături de părinții noștri, noi,</p>
+    <div class="card-names">Diana <span class="amp"></span> Alex</div>
+    <p class="italic" data-i18n="inv2">vă invităm la celebrarea nunții noastre!</p>
+    <p class="italic godparents" data-i18n-html="inv3">În această zi specială ne vor însoți,<br>ca nași și buni prieteni,</p>
+    <p class="nasi" data-i18n="nasi">Ionela și Costin Tudor</p>
+    <div class="card-date" data-i18n="date">25 aprilie 2026</div>
+    <p class="italic closing" data-i18n-html="inv4">Emoționați și cu inimile deschise,<br>vă așteptăm să sărbătorim împreună acest moment unic!</p>
+  </div>
+</section>
+
+<!-- ============ COUNTDOWN ============ -->
+<section id="countdown">
+  <div class="kicker" id="cdTitle" data-i18n="cdBefore">Ne vedem în</div>
+  <div class="cd" aria-live="off">
+    <div><b id="cdD">000</b><small data-i18n="days">zile</small></div>
+    <div><b id="cdH">00</b><small data-i18n="hours">ore</small></div>
+    <div><b id="cdM">00</b><small data-i18n="mins">minute</small></div>
+    <div><b id="cdS">00</b><small data-i18n="secs">secunde</small></div>
+  </div>
+</section>
+
+<!-- ============ SCHEDULE ============ -->
+<section class="section" id="program">
+  <div class="head reveal">
+    <div class="kicker" data-i18n="progKicker">25 aprilie 2026 · Brăila</div>
+    <h2 class="title" data-i18n="progTitle">Programul zilei</h2>
+    <img class="branch" src="img/branch.webp" alt="" width="520" height="182">
+  </div>
+  <div class="timeline">
+    <article class="event reveal">
+      <figure><img src="img/teatru.webp" width="900" height="676" alt="" loading="lazy" decoding="async"></figure>
+      <div class="txt">
+        <div class="step">01</div>
+        <h3 data-i18n="ev1">Cununia civilă</h3>
+        <div class="venue" data-i18n="ev1v">Teatrul „Maria Filotti”</div>
+        <div class="city">Brăila</div>
+        <div class="actions">
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Teatrul%20Maria%20Filotti%20Br%C4%83ila" data-i18n="map">Vezi pe hartă</a>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://www.tmf.ro/" data-i18n="site">Site</a>
+        </div>
+      </div>
+    </article>
+    <article class="event reveal">
+      <figure><img src="img/biserica.webp" width="892" height="1411" alt="" loading="lazy" decoding="async"></figure>
+      <div class="txt">
+        <div class="step">02</div><div class="time" data-i18n="t2">16:00</div>
+        <h3 data-i18n="ev2">Cununia religioasă</h3>
+        <div class="venue" data-i18n="ev2v">Biserica „Sf. Nicolae”</div>
+        <div class="city">Brăila</div>
+        <div class="actions">
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Biserica%20Sf%C3%A2ntul%20Nicolae%20Br%C4%83ila" data-i18n="map">Vezi pe hartă</a>
+        </div>
+      </div>
+    </article>
+    <article class="event reveal">
+      <figure><img src="img/palace.webp" width="900" height="1125" alt="" loading="lazy" decoding="async"></figure>
+      <div class="txt">
+        <div class="step">03</div><div class="time" data-i18n="t3">19:00</div>
+        <h3 data-i18n="ev3">Petrecerea</h3>
+        <div class="venue" data-i18n="ev3v">Palace by Orient · Sala Diamond</div>
+        <div class="city">Brăila</div>
+        <div class="actions">
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Palace%20by%20Orient%20Br%C4%83ila" data-i18n="map">Vezi pe hartă</a>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://palacebyorient.ro" data-i18n="site">Site</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="section" id="poveste">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker" data-i18n="storyKicker">De la clasa I până la Capri</div>
+      <h2 class="title" data-i18n="storyTitle">Povestea noastră</h2>
+      <img class="branch" src="img/branch.webp" alt="" width="520" height="182">
+    </div>
+    <div class="story">
+      <div class="story-text reveal">
+        <p data-i18n="s1">Povestea noastră a început încă din clasa I, când ne-am cunoscut, deși primul „te plac” a venit șase ani mai târziu, după o tabără împreună. Au urmat multe emoții și momente frumoase – de la ținutul de mână pe sub bancă, până la ieșirile noastre la „Bella Italia” de după școală, noi am crescut împreună.</p>
+        <p data-i18n="s2">Adevărata provocare a venit odată cu finalizarea liceului. Pentru prima oară am locuit în țări diferite: Diana a început facultatea la București, iar Alex la Oxford, dar vacanțele și vizitele ne-au ajutat să ne continuăm povestea în timp ce ne maturizam. După facultate, au urmat încă doi ani în care Alex a lucrat în străinătate, însă ne-am promis că ne vom muta împreună, așteptând răbdători acest moment. Promisiunea s-a împlinit la sfârșitul anului 2024.</p>
+        <p data-i18n="s3">Pe 19 aprilie 2025, ne-am logodit pe o barcă în jurul insulei Capri și, de atunci, așteptăm începutul noului capitol din viața noastră, alături de familie și prieteni.</p>
+        <p class="thanks" data-i18n="s4">Vă mulțumim că faceți parte din povestea noastră și sperăm să ne distrăm cu toții până dimineața, iar bucuria voastră să o purtăm în suflet toată viața!</p>
+      </div>
+      <div class="story-photo reveal">
+        <img src="img/capri.webp" width="1000" height="1500" alt="Diana și Alex" loading="lazy" decoding="async">
+        <div class="tag"><small data-i18n="tagK">19 aprilie 2025</small><span data-i18n="tagV">Logodna, Capri</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="gallery reveal">
+    <div class="strip" id="strip"><div class="track" id="track">
+      <button type="button" data-full="../img/mar5.JPG"><img src="img/g-mar5.webp" alt="" data-i18n-alt="g1" loading="lazy" decoding="async"></button>
+      <button type="button" data-full="../img/mar3.JPG"><img src="img/g-mar3.webp" alt="" data-i18n-alt="g2" loading="lazy" decoding="async"></button>
+      <button type="button" data-full="../img/mar2.jpg"><img src="img/g-mar2.webp" alt="" data-i18n-alt="g3" loading="lazy" decoding="async"></button>
+      <button type="button" data-full="../img/mar4.JPG"><img src="img/g-mar4.webp" alt="" data-i18n-alt="g4" loading="lazy" decoding="async"></button>
+      <button type="button" data-full="../img/mar6.jpg"><img src="img/g-mar6.webp" alt="" data-i18n-alt="g5" loading="lazy" decoding="async"></button>
+      <button type="button" data-full="../img/mar7.jpg"><img src="img/g-mar7.webp" alt="" data-i18n-alt="g6" loading="lazy" decoding="async"></button>
+    </div></div>
+  </div>
+</section>
+
+<dialog id="lightbox">
+  <button class="x" type="button" aria-label="×">&times;</button>
+  <button class="lb-prev" type="button" aria-label="‹">&#8249;</button>
+  <img id="lbImg" alt="">
+  <button class="lb-next" type="button" aria-label="›">&#8250;</button>
+</dialog>
+
+<!-- ============ RSVP ============ -->
+<section class="section" id="rsvp">
+  <div class="narrow">
+    <div class="head reveal">
+      <div class="kicker" data-i18n="rsvpKicker">Vă rugăm să ne răspundeți</div>
+      <h2 class="title" data-i18n="rsvpTitle">Confirmare</h2>
+      <img class="branch" src="img/branch.webp" alt="" width="520" height="182">
+    </div>
+    <p class="rsvp-intro reveal" data-i18n-html="rsvpIntro">Pentru a ne pregăti cu grijă această zi specială, vă rugăm să completați scurtul chestionar până la <strong>1 martie 2026</strong>.</p>
+
+    <form class="rsvp reveal" id="rsvpForm" novalidate>
+      <div class="group" id="gWho">
+        <span class="q" data-i18n="gWho">Despre dumneavoastră</span>
+        <div class="two">
+          <div class="input"><input id="fName" name="name" type="text" autocomplete="name" placeholder=" " required><label for="fName" data-i18n="fName">Nume și prenume</label></div>
+          <div class="input"><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required><label for="fPhone" data-i18n="fPhone">Telefon</label></div>
+        </div>
+        <div class="err" data-i18n="errWho">Vă rugăm să ne lăsați numele și numărul de telefon.</div>
+      </div>
+
+      <div class="group" id="gAttend">
+        <span class="q" data-i18n="qAttend">Veți participa la nuntă?</span>
+        <div class="choice">
+          <label><input type="radio" name="attend" value="yes"><span data-i18n="aYes">Da, vin cu drag!</span></label>
+          <label><input type="radio" name="attend" value="no"><span data-i18n="aNo">Din păcate, nu pot</span></label>
+        </div>
+        <div class="err" data-i18n="errAttend">Alegeți una dintre variante.</div>
+      </div>
+
+      <div class="more" id="ifYes"><div>
+        <div class="group">
+          <span class="q"><span data-i18n="qGuests">Vă însoțește cineva?</span> <small data-i18n="qGuestsHint">în afară de dumneavoastră</small></span>
+          <div class="counters">
+            <div class="counter"><span class="lbl" data-i18n="fAdults">Adulți</span><span class="ctl"><button type="button" data-step="-1" data-for="adults" aria-label="−">−</button><output id="adults">0</output><button type="button" data-step="1" data-for="adults" aria-label="+">+</button></span></div>
+            <div class="counter"><span class="lbl" data-i18n="fKids">Copii</span><span class="ctl"><button type="button" data-step="-1" data-for="kids" aria-label="−">−</button><output id="kids">0</output><button type="button" data-step="1" data-for="kids" aria-label="+">+</button></span></div>
+          </div>
+          <div class="more" id="ifGuests"><div><div class="inner">
+            <div class="input"><textarea id="fNames" name="names" placeholder=" "></textarea><label for="fNames" data-i18n="fNames">Numele lor</label></div>
+          </div></div></div>
+        </div>
+
+        <div class="group">
+          <span class="q" data-i18n="qMenu">Ce meniu preferați?</span>
+          <div class="chips">
+            <label><input type="radio" name="menu" value="m1" checked><span data-i18n="m1">Standard</span></label>
+            <label><input type="radio" name="menu" value="m2"><span data-i18n="m2">Vegetarian</span></label>
+            <label><input type="radio" name="menu" value="m3"><span data-i18n="m3">Vegan</span></label>
+            <label><input type="radio" name="menu" value="m4"><span data-i18n="m4">Fără gluten</span></label>
+            <label><input type="radio" name="menu" value="m5"><span data-i18n="m5">Altceva</span></label>
+          </div>
+          <div class="inner"><div class="input"><input id="fMenuNote" name="menuNote" type="text" placeholder=" "><label for="fMenuNote" data-i18n="fMenuNote">Alergii sau alte detalii (opțional)</label></div></div>
+          <div class="more" id="ifKids"><div><div class="inner">
+            <span class="q" style="font-size:1.15rem;margin:6px 0 10px" data-i18n="qKidsMenu">Pentru copii</span>
+            <div class="chips">
+              <label><input type="radio" name="kidsMenu" value="k1" checked><span data-i18n="k1">Meniu copii</span></label>
+              <label><input type="radio" name="kidsMenu" value="k2"><span data-i18n="k2">Meniu adulți</span></label>
+              <label><input type="radio" name="kidsMenu" value="k3"><span data-i18n="k3">Altceva</span></label>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="group">
+          <span class="q" data-i18n="qStay">Aveți nevoie de cazare?</span>
+          <div class="chips">
+            <label><input type="radio" name="stay" value="no" checked><span data-i18n="no">Nu</span></label>
+            <label><input type="radio" name="stay" value="yes"><span data-i18n="yes">Da</span></label>
+          </div>
+          <div class="more" id="ifStay"><div><div class="inner">
+            <div class="input"><input id="fStay" name="stayNote" type="text" placeholder=" "><label for="fStay" data-i18n="fStay">Câte persoane, câte nopți?</label></div>
+          </div></div></div>
+        </div>
+      </div></div>
+
+      <div class="group">
+        <span class="q"><span data-i18n="qNote">Un gând pentru miri</span> <small data-i18n="optional">opțional</small></span>
+        <div class="input"><textarea id="fNote" name="note" placeholder=" "></textarea><label for="fNote" data-i18n="fNote">Mesajul dumneavoastră</label></div>
+      </div>
+
+      <div class="submit-row"><button class="btn" type="submit" data-i18n="send">Trimite răspunsul</button></div>
+      <p class="sent" id="rsvpSent" data-i18n-html="sent"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ PHOTOS ============ -->
+<section class="section" id="poze">
+  <div class="narrow">
+    <div class="head reveal">
+      <div class="kicker" data-i18n="photoKicker">Prin ochii voștri</div>
+      <h2 class="title" data-i18n="photoTitle">Fotografii</h2>
+      <img class="branch" src="img/branch.webp" alt="" width="520" height="182">
+    </div>
+    <div class="reveal">
+      <p data-i18n="p1">Nu avem încă fotografii de la nuntă de împărtășit, dar imediat ce vor fi disponibile, le vom posta aici.</p>
+      <p data-i18n="p2">Vă încurajăm să ne trimiteți fotografiile voastre, ca să retrăim evenimentul prin ochii voștri!</p>
+      <button class="btn" type="button" id="photoBtn" data-i18n="photoBtn">Trimite-ne pozele</button>
+      <p class="note" data-i18n="photoNote">Se va deschide un email nou — atașați pozele și apăsați „Trimite”.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="head reveal">
+    <div class="kicker" data-i18n="contactKicker">Suntem aici</div>
+    <h2 class="title">Contact</h2>
+  </div>
+  <p class="lead reveal" data-i18n="contactLead">Pentru confirmare directă sau orice întrebare, suntem la un mesaj sau un telefon distanță.</p>
+  <div class="people reveal">
+    <a class="person" href="tel:+40744409438"><b>Diana</b><span>0744 409 438</span></a>
+    <a class="person" href="tel:+40722563929"><b>Alex</b><span>0722 563 929</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/branch.webp" alt="" loading="lazy" width="520" height="182">
+  <p>Diana <span class="amp"></span> Alex</p>
+  <small data-i18n="footer">25 aprilie 2026</small>
+</footer>
+
+<audio id="bgMusic" src="../img/muzicadia.mp3" loop preload="none"></audio>
+<button id="music" type="button" aria-label="Pornește / oprește muzica" data-i18n-aria="musicLabel">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<script>
+(function(){
+  const EMAIL = 'atatomir5@gmail.com';
+  const WEDDING = new Date('2026-04-25T12:00:00+03:00').getTime();
+
+  /* ---------------- texts ---------------- */
+  const T = {
+    ro: {
+      nav1:'Invitația', nav2:'Programul', nav3:'Povestea', nav4:'Confirmare', nav5:'Fotografii', nav6:'Contact',
+      heroKicker:'Invitație de nuntă', date:'25 aprilie 2026',
+      inv1:'Cu bucurie, recunoștință și credință,<br>alături de părinții noștri, noi,',
+      inv2:'vă invităm la celebrarea nunții noastre!',
+      inv3:'În această zi specială ne vor însoți,<br>ca nași și buni prieteni,',
+      nasi:'Ionela și Costin Tudor',
+      inv4:'Emoționați și cu inimile deschise,<br>vă așteptăm să sărbătorim împreună acest moment unic!',
+      cdBefore:'Ne vedem în', cdAfter:'Căsătoriți de', days:'zile', hours:'ore', mins:'minute', secs:'secunde',
+      progKicker:'25 aprilie 2026 · Brăila', progTitle:'Programul zilei',
+      ev1:'Cununia civilă', ev1v:'Teatrul „Maria Filotti”',
+      t2:'16:00', ev2:'Cununia religioasă', ev2v:'Biserica „Sf. Nicolae”',
+      t3:'19:00', ev3:'Petrecerea', ev3v:'Palace by Orient · Sala Diamond',
+      map:'Vezi pe hartă', site:'Site',
+      storyKicker:'De la clasa I până la Capri', storyTitle:'Povestea noastră',
+      s1:'Povestea noastră a început încă din clasa I, când ne-am cunoscut, deși primul „te plac” a venit șase ani mai târziu, după o tabără împreună. Au urmat multe emoții și momente frumoase – de la ținutul de mână pe sub bancă, până la ieșirile noastre la „Bella Italia” de după școală, noi am crescut împreună.',
+      s2:'Adevărata provocare a venit odată cu finalizarea liceului. Pentru prima oară am locuit în țări diferite: Diana a început facultatea la București, iar Alex la Oxford, dar vacanțele și vizitele ne-au ajutat să ne continuăm povestea în timp ce ne maturizam. După facultate, au urmat încă doi ani în care Alex a lucrat în străinătate, însă ne-am promis că ne vom muta împreună, așteptând răbdători acest moment. Promisiunea s-a împlinit la sfârșitul anului 2024.',
+      s3:'Pe 19 aprilie 2025, ne-am logodit pe o barcă în jurul insulei Capri și, de atunci, așteptăm începutul noului capitol din viața noastră, alături de familie și prieteni.',
+      s4:'Vă mulțumim că faceți parte din povestea noastră și sperăm să ne distrăm cu toții până dimineața, iar bucuria voastră să o purtăm în suflet toată viața!',
+      tagK:'19 aprilie 2025', tagV:'Logodna, Capri',
+      g1:'Diana și Alex, selfie în aer liber', g2:'Selfie lângă un canal, cu flori în spate', g3:'Diana și Alex la un eveniment, îmbrăcați elegant',
+      g4:'Selfie în fața unor clădiri istorice', g5:'Diana și Alex în adolescență', g6:'Diana și Alex copii, la o serbare școlară',
+      musicLabel:'Pornește / oprește muzica',
+      rsvpKicker:'Vă rugăm să ne răspundeți', rsvpTitle:'Confirmare',
+      rsvpIntro:'Pentru a ne pregăti cu grijă această zi specială, vă rugăm să completați scurtul chestionar până la <strong>1 martie 2026</strong>.',
+      gWho:'Despre dumneavoastră', fName:'Nume și prenume', fPhone:'Telefon',
+      errWho:'Vă rugăm să ne lăsați numele și numărul de telefon.', errAttend:'Alegeți una dintre variante.',
+      qAttend:'Veți participa la nuntă?', aYes:'Da, vin cu drag!', aNo:'Din păcate, nu pot',
+      qGuests:'Vă însoțește cineva?', qGuestsHint:'în afară de dumneavoastră', yes:'Da', no:'Nu',
+      fAdults:'Adulți', fKids:'Copii', fNames:'Numele lor',
+      qMenu:'Ce meniu preferați?', m1:'Standard', m2:'Vegetarian', m3:'Vegan', m4:'Fără gluten', m5:'Altceva',
+      fMenuNote:'Alergii sau alte detalii (opțional)',
+      qKidsMenu:'Pentru copii', k1:'Meniu copii', k2:'Meniu adulți', k3:'Altceva',
+      qStay:'Aveți nevoie de cazare?', fStay:'Câte persoane, câte nopți?',
+      qNote:'Un gând pentru miri', optional:'opțional', fNote:'Mesajul dumneavoastră', send:'Trimite răspunsul',
+      m_name:'Nume', m_phone:'Telefon', m_attend:'Participă', m_guests:'Însoțitori', m_alone:'nimeni', m_names:'Numele însoțitorilor',
+      m_menu:'Meniu', m_kidsMenu:'Meniu copii', m_stay:'Cazare', m_note:'Mesaj',
+      sent:'Mulțumim! S-a deschis aplicația de email cu răspunsul vostru — apăsați „Trimite” pentru a-l expedia.<br>Dacă nu s-a deschis nimic, scrieți-ne la <a href="mailto:'+EMAIL+'">'+EMAIL+'</a>.',
+      subject:'Confirmare nuntă', photoSubject:'Poze de la nuntă',
+      photoBody:'Vă trimitem pozele noastre de la nuntă (atașate).\n\n',
+      photoKicker:'Prin ochii voștri', photoTitle:'Fotografii',
+      p1:'Nu avem încă fotografii de la nuntă de împărtășit, dar imediat ce vor fi disponibile, le vom posta aici.',
+      p2:'Vă încurajăm să ne trimiteți fotografiile voastre, ca să retrăim evenimentul prin ochii voștri!',
+      photoBtn:'Trimite-ne pozele', photoNote:'Se va deschide un email nou — atașați pozele și apăsați „Trimite”.',
+      contactKicker:'Suntem aici', contactLead:'Pentru confirmare directă sau orice întrebare, suntem la un mesaj sau un telefon distanță.',
+      footer:'25 aprilie 2026', title:'Diana & Alex · 25 aprilie 2026'
+    },
+    en: {
+      nav1:'Invitation', nav2:'Schedule', nav3:'Our story', nav4:'RSVP', nav5:'Photos', nav6:'Contact',
+      heroKicker:'Wedding invitation', date:'25 April 2026',
+      inv1:'With joy, gratitude, and faith,<br>together with our parents, we,',
+      inv2:'invite you to celebrate our wedding!',
+      inv3:'On this special day, we will be accompanied<br>by our godparents and dear friends,',
+      nasi:'Ionela and Costin Tudor',
+      inv4:'With excitement and open hearts,<br>we look forward to celebrating this unique moment with you!',
+      cdBefore:'See you in', cdAfter:'Married for', days:'days', hours:'hours', mins:'minutes', secs:'seconds',
+      progKicker:'25 April 2026 · Brăila', progTitle:'The day',
+      ev1:'Civil ceremony', ev1v:'“Maria Filotti” Theatre',
+      t2:'4:00 PM', ev2:'Religious ceremony', ev2v:'“St. Nicholas” Church',
+      t3:'7:00 PM', ev3:'The party', ev3v:'Palace by Orient · Diamond Hall',
+      map:'View on map', site:'Website',
+      storyKicker:'From first grade to Capri', storyTitle:'Our story',
+      s1:'Our story began back in first grade, when we met, although the first “I like you” came six years later, after a camp we attended together. Many emotions and beautiful moments followed – from holding hands under the desk, to our after-school outings at “Bella Italia” – we grew up together.',
+      s2:'The real challenge came with the end of high school. For the first time, we lived in different countries: Diana started university in Bucharest, while Alex moved to Oxford. However, holidays and visits helped us continue our story as we matured. After university, another two years followed in which Alex worked abroad, but we promised each other that we would move in together, patiently waiting for that moment. The promise came true at the end of 2024.',
+      s3:'On April 19, 2025, we got engaged on a boat around the island of Capri, and since then we have been looking forward to the beginning of a new chapter in our lives, alongside family and friends.',
+      s4:'Thank you for being part of our story, and we hope we will all celebrate until morning, carrying your joy in our hearts for the rest of our lives!',
+      tagK:'19 April 2025', tagV:'Engaged in Capri',
+      g1:'Diana and Alex, a selfie outdoors', g2:'A selfie by a canal, with flowers behind', g3:'Diana and Alex dressed up at an event',
+      g4:'A selfie in front of historic buildings', g5:'Diana and Alex as teenagers', g6:'Diana and Alex as children at a school celebration',
+      musicLabel:'Play / pause the music',
+      rsvpKicker:'Kindly reply', rsvpTitle:'RSVP',
+      rsvpIntro:'To help us prepare this special day with care, please fill out this short form by <strong>March 1, 2026</strong>.',
+      gWho:'About you', fName:'Full name', fPhone:'Phone',
+      errWho:'Please leave us your name and phone number.', errAttend:'Please choose one of the options.',
+      qAttend:'Will you attend the wedding?', aYes:'Yes, with pleasure!', aNo:'Sadly, I can’t',
+      qGuests:'Is anyone coming with you?', qGuestsHint:'besides yourself', yes:'Yes', no:'No',
+      fAdults:'Adults', fKids:'Children', fNames:'Their names',
+      qMenu:'Which menu do you prefer?', m1:'Standard', m2:'Vegetarian', m3:'Vegan', m4:'Gluten-free', m5:'Other',
+      fMenuNote:'Allergies or other details (optional)',
+      qKidsMenu:'For the children', k1:'Children’s menu', k2:'Adult menu', k3:'Other',
+      qStay:'Do you need accommodation?', fStay:'How many people, how many nights?',
+      qNote:'A note for the couple', optional:'optional', fNote:'Your message', send:'Send RSVP',
+      m_name:'Name', m_phone:'Phone', m_attend:'Attending', m_guests:'Guests', m_alone:'none', m_names:'Guest names',
+      m_menu:'Menu', m_kidsMenu:'Children’s menu', m_stay:'Accommodation', m_note:'Message',
+      sent:'Thank you! Your email app has opened with your reply — press “Send” to deliver it.<br>If nothing opened, write to us at <a href="mailto:'+EMAIL+'">'+EMAIL+'</a>.',
+      subject:'Wedding RSVP', photoSubject:'Wedding photos',
+      photoBody:'Here are our photos from the wedding (attached).\n\n',
+      photoKicker:'Through your eyes', photoTitle:'Photos',
+      p1:'We don’t have any wedding photos to share just yet, but as soon as they are available, we will post them here.',
+      p2:'We’d love for you to send us your photos and help us relive the day through your eyes!',
+      photoBtn:'Send us your photos', photoNote:'A new email will open — attach your photos and press “Send”.',
+      contactKicker:'We’re here', contactLead:'For direct confirmation or any questions, we are just a message or a phone call away.',
+      footer:'25 April 2026', title:'Diana & Alex · 25 April 2026'
+    }
+  };
+
+  const params = new URLSearchParams(location.search);
+  let lang = params.get('lang') || localStorage.getItem('lang') || 'ro';
+  if (!T[lang]) lang = 'ro';
+
+  function setLang(l){
+    lang = l; localStorage.setItem('lang', l);
+    const t = T[l];
+    document.documentElement.lang = l;
+    document.title = t.title;
+    document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (t[k] != null) el.textContent = t[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.dataset.i18nHtml; if (t[k] != null) el.innerHTML = t[k]; });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t[el.dataset.i18nPh]; });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t[el.dataset.i18nAlt]; });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t[el.dataset.i18nAria]); });
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    document.querySelector('.lang').dataset.active = l;
+    tick();
+  }
+
+  // Smooth switch: fade the text out, swap it, keep the reader at the same spot, fade back in
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let swapTimer;
+  function switchLang(l){
+    if (l === lang) return;
+    document.querySelector('.lang').dataset.active = l;                 // the pill starts sliding right away
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    if (reduced) { setLang(l); return; }
+    document.body.classList.add('swapping');
+    clearTimeout(swapTimer);
+    swapTimer = setTimeout(() => {
+      // remember what is in the middle of the screen so the page doesn't jump
+      const anchor = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+      const top = anchor && anchor.getBoundingClientRect().top;
+      setLang(l);
+      if (anchor) window.scrollTo({ top: scrollY + anchor.getBoundingClientRect().top - top, behavior: 'instant' });
+      document.body.classList.remove('swapping');
+    }, 220);
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => switchLang(b.dataset.lang)));
+
+  /* ---------------- music ---------------- */
+  const audio = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('music');
+  const syncMusic = () => musicBtn.classList.toggle('playing', !audio.paused);
+  audio.addEventListener('play', syncMusic);
+  audio.addEventListener('pause', syncMusic);
+  musicBtn.addEventListener('click', () => { audio.paused ? audio.play().catch(()=>{}) : audio.pause(); });
+
+  /* ---------------- envelope ---------------- */
+  const env = document.getElementById('envelope');
+  const heroBg = document.getElementById('heroBg');
+  function openEnvelope(){
+    if (env.classList.contains('open')) return;
+    env.classList.add('open');
+    document.body.classList.remove('locked');
+    heroBg.classList.add('zoom');
+    setTimeout(() => env.classList.add('gone'), 1400);
+  }
+  // Opens by itself shortly after the page has loaded (a click skips the wait)
+  const started = Date.now();
+  const openSoon = () => setTimeout(openEnvelope, Math.max(0, 1400 - (Date.now() - started)));
+  if (document.readyState === 'complete') openSoon(); else window.addEventListener('load', openSoon);
+  setTimeout(openEnvelope, 4000);
+  env.addEventListener('click', openEnvelope);
+  // Coming back to a section link (e.g. #rsvp) skips the envelope
+  if (location.hash && location.hash.length > 1) { env.classList.add('open','gone'); document.body.classList.remove('locked'); heroBg.classList.add('zoom'); }
+
+
+  /* ---------------- top bar ---------------- */
+  const bar = document.getElementById('bar');
+  const hero = document.getElementById('hero');
+  new IntersectionObserver(([e]) => bar.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-70px 0px 0px 0px' }).observe(hero);
+  const menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', () => { const o = bar.classList.toggle('menu-open'); menuBtn.setAttribute('aria-expanded', o); });
+  document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', () => { bar.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', false); }));
+  const navLinks = [...document.querySelectorAll('#links a')];
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id)); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  navLinks.forEach(a => spy.observe(document.querySelector(a.getAttribute('href'))));
+
+  /* ---------------- reveal on scroll ---------------- */
+  const rev = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => rev.observe(el));
+
+  /* ---------------- countdown ---------------- */
+  const pad = n => String(n).padStart(2, '0');
+  function tick(){
+    const now = Date.now();
+    let diff = WEDDING - now;
+    const after = diff <= 0;
+    if (after) diff = now - WEDDING;
+    document.getElementById('cdTitle').textContent = T[lang][after ? 'cdAfter' : 'cdBefore'];
+    const s = Math.floor(diff / 1000);
+    document.getElementById('cdD').textContent = Math.floor(s / 86400);
+    document.getElementById('cdH').textContent = pad(Math.floor(s % 86400 / 3600));
+    document.getElementById('cdM').textContent = pad(Math.floor(s % 3600 / 60));
+    document.getElementById('cdS').textContent = pad(s % 60);
+  }
+  setInterval(tick, 1000);
+
+  /* ---------------- gallery + lightbox ---------------- */
+  const strip = document.getElementById('strip'), track = document.getElementById('track');
+  const originals = [...track.children];
+  // Endless loop: a second copy of the photos follows the first, and the track
+  // slides left by exactly one copy before starting over.
+  originals.forEach(b => { const c = b.cloneNode(true); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+  const setSpeed = () => track.style.setProperty('--dur', (track.scrollWidth / 2 / 45) + 's');   // ~45 px per second
+  track.querySelectorAll('img').forEach(i => i.addEventListener('load', setSpeed));
+  window.addEventListener('resize', setSpeed);
+  // Load the photos a little before they come into view, and only move while visible
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) track.querySelectorAll('img').forEach(i => i.loading = 'eager');
+  }, { rootMargin: '800px 0px' }).observe(strip);
+  new IntersectionObserver(([e]) => { strip.classList.toggle('run', e.isIntersecting); setSpeed(); }).observe(strip);
+  const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
+  const shots = originals.map(b => b.dataset.full);
+  let cur = 0;
+  const show = i => { cur = (i + shots.length) % shots.length; lbImg.src = shots[cur]; lbImg.alt = originals[cur].querySelector('img').alt; };
+  track.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { show(i % originals.length); lb.showModal(); }));
+  lb.querySelector('.x').addEventListener('click', () => lb.close());
+  lb.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+
+  /* ---------------- RSVP ---------------- */
+  const form = document.getElementById('rsvpForm');
+  const $ = id => document.getElementById(id);
+  const val = n => (form.querySelector('input[name="' + n + '"]:checked') || {}).value;
+  const count = { adults: 0, kids: 0 };
+  function slide(el, open){ el.classList.toggle('open', open); el.inert = !open; }
+  function updateForm(){
+    slide($('ifYes'), val('attend') === 'yes');
+    slide($('ifGuests'), count.adults + count.kids > 0);
+    slide($('ifKids'), count.kids > 0);
+    slide($('ifStay'), val('stay') === 'yes');
+    ['adults','kids'].forEach(k => {
+      $(k).textContent = count[k];
+      form.querySelector('[data-for="' + k + '"][data-step="-1"]').disabled = count[k] === 0;
+    });
+  }
+  form.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.for; count[k] = Math.max(0, Math.min(10, count[k] + +b.dataset.step)); updateForm();
+  }));
+  form.addEventListener('change', () => { updateForm(); validate(false); });
+  form.addEventListener('input', () => validate(false));
+
+  // show messages only after the first submit attempt
+  let tried = false;
+  function validate(force){
+    if (!tried && !force) return true;
+    const who = $('fName').value.trim() && $('fPhone').value.trim();
+    const att = !!val('attend');
+    $('gWho').classList.toggle('bad', !who);
+    $('gAttend').classList.toggle('bad', !att);
+    return who && att;
+  }
+
+  function mailto(subject, body){
+    location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  const chipText = n => { const c = form.querySelector('input[name="' + n + '"]:checked'); return c ? c.nextElementSibling.textContent.trim() : ''; };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    tried = true;
+    if (!validate(true)) { form.querySelector('.bad').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    const t = T[lang], L = [];
+    const add = (k, v) => { if (v) L.push(t['m_' + k] + ': ' + v); };
+    add('name', $('fName').value.trim());
+    add('phone', $('fPhone').value.trim());
+    add('attend', chipText('attend'));
+    if (val('attend') === 'yes') {
+      add('guests', count.adults + count.kids === 0 ? t.m_alone : t.fAdults + ': ' + count.adults + ', ' + t.fKids + ': ' + count.kids);
+      if (count.adults + count.kids) add('names', $('fNames').value.trim());
+      add('menu', chipText('menu') + ($('fMenuNote').value.trim() ? ' – ' + $('fMenuNote').value.trim() : ''));
+      if (count.kids) add('kidsMenu', chipText('kidsMenu'));
+      add('stay', chipText('stay') + (val('stay') === 'yes' && $('fStay').value.trim() ? ' – ' + $('fStay').value.trim() : ''));
+    }
+    add('note', $('fNote').value.trim());
+    mailto(t.subject + ' - ' + $('fName').value.trim(), L.join('\n'));
+    $('rsvpSent').classList.add('show');
+  });
+  updateForm();
+
+  /* ---------------- photos ---------------- */
+  $('photoBtn').addEventListener('click', () => mailto(T[lang].photoSubject, T[lang].photoBody));
+
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
