@@ -161,7 +161,6 @@ button:not(.pink):not(.ghost):not(.icon):not(.x):not(.opt){background-image:line
 .nye{text-align:center;font-family:var(--head);color:var(--yellow);font-size:18px;font-variant-numeric:tabular-nums;margin:0 0 20px}
 .nye:empty{display:none}
 .joinbox+.nye,.card>.nye{margin:18px 0 0}
-#mute#mute{background-image:none}
 /* playful layer */
 body{overflow-x:hidden}
 .blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(50px);opacity:.35;pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
@@ -207,10 +206,12 @@ input,textarea{transition:border-color .2s,box-shadow .2s}
   #hostGrid.plays.active #hostPlayWrap{order:-1}
   #hostGrid.plays.active #hostMain :is(.head-row,.question,.opts,.hint){display:none}
 }
-#mute{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;width:46px;height:46px;padding:0;border-radius:50%;font-size:20px;background:#3a2a66;color:#fff}
-.wrap,.hostgrid{padding-bottom:84px}
+.tools{display:flex;gap:8px;flex:none}
+.bar .room{white-space:nowrap}
+@media (max-width:430px){.tools{gap:6px}.tools button.small{padding:8px;font-size:13px}}
+@media (max-width:999px){#fullBtn{display:none}}
 .splash{position:fixed;inset:0;z-index:55;display:grid;place-items:center;pointer-events:none}
-.splash span{font:700 clamp(40px,11vw,120px)/1.05 var(--head);color:var(--yellow);text-align:center;padding:0 16px;text-shadow:0 6px 0 var(--pink),0 12px 30px #000a;animation:splash 1.35s cubic-bezier(.2,.9,.3,1.2) both}
+.splash span{font:700 clamp(40px,10vw,20vh)/1.05 var(--head);color:var(--yellow);text-align:center;padding:0 16px;text-shadow:0 6px 0 var(--pink),0 12px 30px #000a;animation:splash 1.35s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes splash{0%{transform:scale(.2) rotate(-14deg);opacity:0}25%{transform:scale(1.1) rotate(3deg);opacity:1}40%,70%{transform:scale(1) rotate(-2deg);opacity:1}100%{transform:scale(1.7) rotate(5deg);opacity:0}}
 .rev.lie{animation:wobble .7s ease}
 @keyframes wobble{0%{transform:translateX(-50px) rotate(-4deg);opacity:0}35%{transform:translateX(12px) rotate(2deg);opacity:1}60%{transform:translateX(-7px) rotate(-1.2deg)}80%{transform:translateX(4px)}}
@@ -219,6 +220,70 @@ input,textarea{transition:border-color .2s,box-shadow .2s}
 @keyframes dance{20%{transform:translateY(-9px) rotate(-18deg) scale(1.25)}45%{transform:rotate(16deg) scale(1.2)}70%{transform:translateY(-4px) rotate(-8deg)}}
 
 .winner{animation:tada .9s ease}
+/* Big screen (TV, projector, laptop): the host view fills the display. 1u is about 1% of its height; fitHost() lowers it when there is a lot to show. */
+@media (min-width:1000px) and (min-height:500px){
+  #home .wrap,#setup .wrap{zoom:1.15}
+  #hostScreen:not([hidden]){--u:8px;display:flex;flex-direction:column;min-height:100vh;--muted:var(--ink2)}
+  #hostScreen .bar{padding:calc(var(--u)*1.2) calc(var(--u)*3);position:static}
+  #hostScreen .bar .room{font-size:calc(var(--u)*3.6);line-height:1.1}
+  #hostScreen .status{font-size:max(12px,calc(var(--u)*1.7))}
+  #hostGrid#hostGrid{flex:1;max-width:none;width:100%;margin:0;padding:calc(var(--u)*2) calc(var(--u)*3);gap:calc(var(--u)*2);font-size:calc(var(--u)*2.8)}
+  #hostGrid#hostGrid.plays.active{grid-template-columns:minmax(0,1fr) calc(var(--u)*46)}
+  #hostMain{display:grid;gap:calc(var(--u)*2);grid-template-columns:minmax(0,1fr);min-width:0}
+  #hostGrid.lobby #hostMain{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+  #hostGrid.scores #hostMain{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+  #hostMain>.card{margin:0;padding:calc(var(--u)*3) calc(var(--u)*3.6);border-radius:calc(var(--u)*3);display:flex;flex-direction:column;min-width:0}
+  #hostMain .card h2{font-size:calc(var(--u)*4);margin-bottom:calc(var(--u)*1.5)}
+  #hostMain .round{font-size:calc(var(--u)*3)}
+  #hostMain .timer{font-size:calc(var(--u)*7);border-width:calc(var(--u)*.6);padding:0 calc(var(--u)*2)}
+  #hostMain .question{font-size:calc(var(--u)*7.4);line-height:1.18;margin:calc(var(--u)*1.5) 0 calc(var(--u)*3)}
+  #hostMain .hint{font-size:calc(var(--u)*3.2)}
+  #hostMain .blank{border-bottom-width:calc(var(--u)*.7)}
+  #hostMain .opts{grid-template-columns:repeat(auto-fit,minmax(calc(var(--u)*48),1fr));gap:calc(var(--u)*2);margin:auto 0}
+  #hostMain .opt{font-size:calc(var(--u)*5);line-height:1.2;padding:calc(var(--u)*2.4) calc(var(--u)*3);border-radius:calc(var(--u)*2.2);border-left-width:calc(var(--u)*1.2)}
+  #hostMain .chips{gap:calc(var(--u)*1.4);margin:calc(var(--u)*2) 0;align-content:flex-start}
+  #hostMain .chip{font-size:calc(var(--u)*3.3);padding:calc(var(--u)*1) calc(var(--u)*2.2);gap:calc(var(--u)*.9)}
+  #hostMain .chip .x{font-size:calc(var(--u)*2.4)}
+  #hostGrid.active #hostMain .chips{margin-top:auto;padding-top:calc(var(--u)*2)}
+  #hostMain .foot{margin-top:auto;padding-top:calc(var(--u)*1.5)}
+  #hostGrid.active #hostMain .foot{margin-top:0;padding-top:0}
+  #hostMain button.big{font-size:calc(var(--u)*3.8);padding:calc(var(--u)*1.8);border-radius:calc(var(--u)*2)}
+  #hostMain .foot .ghost{flex:none;margin-left:auto;font-size:calc(var(--u)*2.2);padding:calc(var(--u)*1) calc(var(--u)*2)}
+  #hostGrid.lobby #hostMain>.card:first-child{justify-content:center}
+  #hostMain #hStart{margin-top:auto}
+  #hostMain .joinbox{gap:calc(var(--u)*4);flex-wrap:nowrap}
+  #hostMain .joinbox>div:last-child{min-width:0}
+  #hostMain .qr{width:calc(var(--u)*42);height:calc(var(--u)*42);padding:calc(var(--u)*2);border-radius:calc(var(--u)*2.5);flex:none}
+  #hostMain .bigcode{font-size:calc(var(--u)*14);letter-spacing:.08em}
+  #hostMain .url{font-size:calc(var(--u)*2.8)}
+  #hostMain #hCopy{font-size:calc(var(--u)*2.2)}
+  #hostMain .nye{font-size:calc(var(--u)*3.6);margin-top:calc(var(--u)*3)}
+  #hostMain .revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u)*46),1fr));gap:calc(var(--u)*2)}
+  #hostMain .rev{margin:0;padding:calc(var(--u)*2) calc(var(--u)*3);border-radius:calc(var(--u)*2.4);border-width:calc(var(--u)*.4)}
+  #hostMain .rev.truth{grid-column:1/-1}
+  #hostMain .rev .lbl{font-size:calc(var(--u)*2.3)}
+  #hostMain .rev .t{font-size:calc(var(--u)*5.6);line-height:1.2}
+  #hostMain .rev.truth .t{font-size:calc(var(--u)*7)}
+  #hostMain .rev .who{font-size:calc(var(--u)*2.9);margin-top:calc(var(--u)*.6)}
+  #hostMain .board li{font-size:calc(var(--u)*3.8);line-height:1.25;padding:calc(var(--u)*1.3) calc(var(--u)*2);margin-bottom:calc(var(--u)*1);gap:calc(var(--u)*1.4);border-radius:calc(var(--u)*1.8)}
+  #hostMain .board .rk{width:auto;min-width:1.2em}
+  #hostMain .board .nm{min-width:0;overflow-wrap:anywhere}
+  #hostMain .board .sc{font-size:calc(var(--u)*4.2)}
+  #hostMain .board .gn{font-size:calc(var(--u)*2.8)}
+  #hostMain .board.many{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),auto);grid-auto-columns:minmax(0,1fr);column-gap:calc(var(--u)*2)}
+  #hostGrid.scores #hostMain .board.many{display:block}
+  #hostMain .big-emoji{font-size:calc(var(--u)*11);line-height:1.1;margin:0}
+  #hostMain .winner{font-size:calc(var(--u)*11);line-height:1.1;margin:calc(var(--u)*1) 0}
+  #hostMain .edition{font-size:calc(var(--u)*3.4)}
+  /* the question is already on the big part, so the host's own panel only holds the answer */
+  #hostPlay :is(.head-row,.question){display:none}
+  #hostPlay .card{padding:0;border:0;background:none;margin:0}
+  #hostPlay :is(label,p,.panel-title){font-size:calc(var(--u)*2.3)}
+  #hostPlay :is(input,button){font-size:calc(var(--u)*3)}
+  #hostPlay .opts{grid-template-columns:1fr}
+  #hostPlay .opt{font-size:calc(var(--u)*2.8);padding:calc(var(--u)*1.4) calc(var(--u)*1.8)}
+  #toast{font-size:24px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -335,7 +400,7 @@ input,textarea{transition:border-color .2s,box-shadow .2s}
 <section class="screen host" id="hostScreen" hidden>
   <div class="bar">
     <div><div class="room">Room <b id="hCode">····</b></div><div class="status" id="hStatus"></div></div>
-    <div style="display:flex;gap:8px;flex:none"><button class="ghost small" id="copyBar">Copy link</button><button class="ghost small" id="endRoom">End room</button></div>
+    <div class="tools"><button class="ghost small" id="mute" type="button">🔊</button><button class="ghost small" id="fullBtn" type="button" hidden>⛶ Full screen</button><button class="ghost small" id="copyBar">Copy link</button><button class="ghost small" id="endRoom">End room</button></div>
   </div>
   <div class="hostgrid" id="hostGrid">
     <div id="hostMain"></div>
@@ -352,7 +417,6 @@ input,textarea{transition:border-color .2s,box-shadow .2s}
   <div class="wrap"><div id="playerMain"></div></div>
 </section>
 
-<button id="mute" type="button" hidden>🔊</button>
 <dialog id="packDlg" aria-label="Choose your questions">
   <div class="packtop"><div class="head-row"><h2>Choose your questions</h2><button class="ghost small" id="packClose">Close</button></div>
     <input id="packFind" type="search" placeholder="Search templates" aria-label="Search templates" autocomplete="off"></div>
@@ -394,7 +458,7 @@ const norm = s => tidy(s).replace(/^(the|a|an) /, '');
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const store = { get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
                 set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, del(k){ try { localStorage.removeItem(k); } catch {} } };
-function show(id){ $('mute').hidden = id !== 'hostScreen'; for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; window.scrollTo(0, 0); }
+function show(id){ for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; window.scrollTo(0, 0); }
 let toastT;
 function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); }
 let wakeLock = null;
@@ -924,16 +988,28 @@ function hostFx(){
     else { sfx.lie(); burst(innerWidth / 2, innerHeight * .6, 10, { emoji:['🤥','😈','😂'], spread:2.6 }); }
   } else if ((ph === 'write' || ph === 'vote') && now.ins > was.ins) sfx.inn();
 }
+// Use the biggest text that still fits the screen without scrolling.
+const bigScreen = matchMedia('(min-width:1000px) and (min-height:500px)');
+function fitHost(){
+  const el = $('hostScreen'); if (!H || el.hidden || !bigScreen.matches) return;
+  const max = Math.min(innerHeight / 100, innerWidth / 160);
+  for (let k = 1; k > .38; k -= .04){ el.style.setProperty('--u', (max * k).toFixed(2) + 'px'); if (el.offsetHeight <= innerHeight + 1 && $('hostMain').scrollWidth <= $('hostMain').clientWidth + 1) break; }
+}
+addEventListener('resize', fitHost);
+document.fonts?.ready.then(fitHost); document.fonts?.addEventListener?.('loadingdone', fitHost);
+$('fullBtn').hidden = !document.fullscreenEnabled;
+$('fullBtn').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => toast('Full screen is not available here.')); };
+document.addEventListener('fullscreenchange', () => { $('fullBtn').textContent = document.fullscreenElement ? '⛶ Exit' : '⛶ Full screen'; fitHost(); });
 function renderHost(){
   if (!H) return;
   const active = H.phase === 'write' || H.phase === 'vote';
-  $('hostGrid').className = 'hostgrid' + (H.localPid ? ' plays' : '') + (active ? ' active' : '');
+  $('hostGrid').className = 'hostgrid' + (H.localPid ? ' plays' : '') + (active ? ' active' : '') + (H.phase === 'lobby' ? ' lobby' : '') + (H.phase === 'reveal' && H.step >= H.seq.length ? ' scores' : '');
   $('hostPlayWrap').hidden = !(H.localPid && active);
   $('hCode').textContent = H.code;
   const m = $('hostMain'), ph = H.phase;
   const K = `data-k="${H.code}-${ph}-${H.round}"`;
   let h = '';
-  const roundHead = () => `<div class="head-row"><span class="round">Question ${H.round + 1} of ${H.deck.length}${isLast() ? ' · double points' : ''}</span>${ph === 'write' || ph === 'vote' ? `<span class="timer" data-static data-dl="${H.deadline}"></span>` : ''}</div>
+  const roundHead = () => `<div class="head-row"><span class="round">Question ${H.round + 1} of ${H.deck.length}${isLast() ? ' · double points' : ''}</span>${ph === 'write' || ph === 'vote' ? `<span class="timer" data-static data-dl="${H.deadline}">${Math.max(0, Math.ceil((H.deadline - Date.now()) / 1000))}</span>` : ''}</div>
     <div class="question">${fmtQ(curQ().q)}</div>`;
   if (ph === 'lobby'){
     const n = H.order.length;
@@ -956,7 +1032,7 @@ function renderHost(){
       <div class="foot"><button class="ghost" id="hSkip">Stop voting now</button></div></div>`;
   } else if (ph === 'reveal'){
     const done = H.step >= H.seq.length;
-    h = `<div class="card" ${K}>${roundHead()}${revealHTML(H.seq.slice(0, H.step).map(id => optSummary(H.options.find(o => o.id === id))))}
+    h = `<div class="card" ${K}>${roundHead()}<div class="revs">${revealHTML(H.seq.slice(0, H.step).map(id => optSummary(H.options.find(o => o.id === id))))}</div>
       ${done ? unpickedHTML() : ''}
       <div class="foot">${done ? `<button class="big pink" id="hNext">${H.round + 1 >= H.deck.length ? 'Final scores' : 'Next question'} in <span data-static data-dl="${H.nextAt}">10</span></button>` : '<button class="ghost" id="hRevealAll">Reveal all</button>'}</div></div>
       ${done ? `<div class="card"><h2>Scores</h2>${boardHTML(board(), true)}</div>` : ''}`;
@@ -966,6 +1042,7 @@ function renderHost(){
       <div class="foot"><button class="big pink" id="hAgain">Play again</button></div></div>`;
   }
   morph(m, h);
+  fitHost();
   hostFx();
   m.querySelectorAll('[data-kick]').forEach(b => b.onclick = () => kick(b.dataset.kick));
   const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
@@ -988,7 +1065,7 @@ function revealHTML(items){
     : `<div class="rev lie" data-k="${esc(o.id)}"><div class="lbl">A lie by ${esc(o.authors.join(' & ') || 'the host')}</div><div class="t">${esc(o.text)}</div><div class="who">Fooled <b>${esc(o.fooled.join(', '))}</b></div></div>`).join('');
 }
 function boardHTML(b, gains){
-  return '<ol class="board">' + b.map((x, i) => `<li data-k="${esc(x.name)}" style="--i:${i}" class="${i === 0 && x.score > 0 ? 'first' : ''} ${x.me ? 'me' : ''}"><span class="rk">${i + 1}</span><span class="nm"><span class="av">${esc(x.av)}</span> ${esc(x.name)}</span>
+  return `<ol class="board ${b.length > 5 ? 'many' : ''}" style="--rows:${Math.ceil(b.length / 2)}">` + b.map((x, i) => `<li data-k="${esc(x.name)}" style="--i:${i}" class="${i === 0 && x.score > 0 ? 'first' : ''} ${x.me ? 'me' : ''}"><span class="rk">${i + 1}</span><span class="nm"><span class="av">${esc(x.av)}</span> ${esc(x.name)}</span>
     ${gains && x.gain ? `<span class="gn">+${x.gain}</span>` : ''}<span class="sc" data-static data-from="${gains ? x.score - x.gain : 0}" data-to="${+x.score}"></span></li>`).join('') + '</ol>';
 }
 
