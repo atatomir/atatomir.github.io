@@ -1,0 +1,4 @@
+[
+  { "id": "newyear", "emoji": "🥂", "title": { "en": "New Year's Eve", "ro": "Revelion" }, "files": { "en": "newyear.en.txt", "ro": "newyear.ro.txt" } },
+  { "id": "places", "emoji": "🌍", "title": { "en": "Places in numbers", "ro": "Locuri în cifre" }, "files": { "en": "places.en.txt", "ro": "places.ro.txt" } }
+]
