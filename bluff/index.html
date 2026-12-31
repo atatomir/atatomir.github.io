@@ -386,7 +386,9 @@ input,textarea{transition:border-color .2s,box-shadow .2s}
       <div class="settings">
                 <div><label for="sWrite">Seconds to write</label><input id="sWrite" type="number" min="10" max="300" value="60" inputmode="numeric"></div>
         <div><label for="sVote">Seconds to vote</label><input id="sVote" type="number" min="10" max="300" value="30" inputmode="numeric"></div>
+        <div><label for="sPer">Questions per round</label><input id="sPer" type="number" min="1" placeholder="No rounds" inputmode="numeric"></div>
       </div>
+      <p class="muted" id="perText" style="margin-top:10px"></p>
       <label class="check" id="shuffleRow"><input type="checkbox" id="sShuffle" checked> Shuffle question order</label>
       <label class="check"><input type="checkbox" id="sPlay"> I'm also playing on this device (fairest with a template: with your own questions you know the answers)</label>
       <div id="sPlayName" hidden><label for="hostName">Your name</label><input id="hostName" maxlength="14" placeholder="Name"></div>
@@ -607,8 +609,19 @@ const validQ = () => Q.map(x => ({ q:cleanText(x.q, 300), a:cleanText(x.a, 80), 
 const toOwn = x => ({ q:x.q, a:x.a, f:(x.fakes || []).join('; ') });
 const toLine = x => [x.q, x.a, ...(x.fakes.length ? [x.fakes.join('; ')] : [])].join(' | ');
 const gameQ = () => pack ? pack.qs[langOf(pack)] : validQ();
-function syncRounds(){ const n = gameQ().length, r = $('sRounds'); $('qCount').textContent = n + ' ready'; $('ofN').textContent = 'of ' + n; renderPacks(); r.max = Math.max(1, n); if (!r.value || +r.value > n || r.dataset.auto === '1'){ r.value = pack ? Math.min(5, n) : n || 1; r.dataset.auto = '1'; } }
-$('sRounds').addEventListener('input', e => e.target.dataset.auto = '0');
+function syncRounds(){ const n = gameQ().length, r = $('sRounds'); $('qCount').textContent = n + ' ready'; $('ofN').textContent = 'of ' + n; renderPacks(); r.max = Math.max(1, n); if (!r.value || +r.value > n || r.dataset.auto === '1'){ r.value = pack ? Math.min(5, n) : n || 1; r.dataset.auto = '1'; } renderPer(); }
+$('sRounds').addEventListener('input', e => { e.target.dataset.auto = '0'; renderPer(); });
+// How many questions this game will use: your own questions are all played.
+const countToPlay = () => { const n = gameQ().length; return pack ? Math.min(n, Math.max(1, Math.floor(+$('sRounds').value) || 5)) : n; };
+const perFrom = () => Math.max(0, Math.floor(+$('sPer').value) || 0);   // 0 = no rounds
+function renderPer(){
+  const n = countToPlay(), per = perFrom(), full = per && Math.floor(n / per), rest = per && n % per;
+  $('perText').textContent = !per ? 'Leave empty to play all the questions in one go.'
+    : n <= per ? `All ${n} questions fit in one round.`
+    : `${full} round${full === 1 ? '' : 's'} of ${per}${rest ? `, then a last round of ${rest}` : ''}. The scores are shown after each round, and the next one starts when you're ready.`;
+}
+$('sPer').value = store.get('bluff-per', '') || '';
+$('sPer').addEventListener('input', () => { store.set('bluff-per', perFrom()); renderPer(); });
 function renderQList(){
   $('qlist').innerHTML = Q.map((x, i) => `<div class="qrow"><span class="qn">${i + 1}</span><div class="qf">
     <textarea rows="2" data-i="${i}" data-k="q" placeholder="Question, use ___ for the blank">${esc(x.q)}</textarea>
@@ -690,6 +703,14 @@ const CONNS = new Map();               // pid -> DataConnection
 const saveHost = () => { if (H && !H.demo) store.set('bluff-host', { ...H, savedAt:Date.now() }); };
 const curQ = () => H.questions[H.deck[H.round]];
 const isLast = () => H.round === H.deck.length - 1 && H.deck.length > 1;
+// Questions can be split into rounds of settings.perRound, with a break for the scores after each one.
+function part(){
+  const total = H.deck.length, per = H.settings.perRound || 0; if (!per || per >= total) return null;
+  const i = Math.max(0, H.round), no = Math.floor(i / per);
+  return { no:no + 1, of:Math.ceil(total / per), q:i % per + 1, qs:Math.min(per, total - no * per) };
+}
+const breakNext = () => { const r = part(); return !!r && r.q === r.qs && r.no < r.of; };
+const nextUp = () => H.round + 1 >= H.deck.length ? 'Final scores' : breakNext() ? 'Round scores' : 'Next question';
 const remotes = () => H.order.filter(id => H.players[id] && !H.players[id].local && !H.players[id].bot);
 
 $('createRoom').onclick = () => {
@@ -701,7 +722,7 @@ $('createRoom').onclick = () => {
   if (plays && !hn) return err.textContent = 'Enter your name to play.';
   if (plays) store.set('bluff-name', hn);
   const settings = {
-    rounds: pack ? Math.min(qs.length, Math.max(1, Math.floor(+$('sRounds').value) || 5)) : qs.length,   // your own questions are all played
+    rounds: countToPlay(), perRound: perFrom(),
     writeSec: Math.min(300, Math.max(10, +$('sWrite').value || 60)),
     voteSec: Math.min(300, Math.max(10, +$('sVote').value || 30)),
     shuffle: !!pack || $('sShuffle').checked, pack: pack ? pack.id : null,
@@ -711,7 +732,7 @@ $('createRoom').onclick = () => {
 function createGame(questions, settings, hostName, demo = false){
   questions = questions.map(x => ({ ...x, a:tidy(x.a) || x.a }));
   H = { code:newCode(), demo, settings, questions, deck:[], players:{}, order:[], phase:'lobby', round:-1,
-        lies:{}, options:[], votes:{}, gains:{}, seq:[], step:0, nextStepAt:0, deadline:0, localPid:null };
+        lies:{}, options:[], votes:{}, gains:{}, base:{}, seq:[], step:0, nextStepAt:0, deadline:0, localPid:null };
   makeDeck();
   if (hostName){ H.localPid = 'host' + rnd(4); addPlayer(H.localPid, hostName, { local:true }); }
   if (demo) for (const n of BOTS) addPlayer('bot' + rnd(4), n, { bot:true });
@@ -825,6 +846,7 @@ function hostRx(pid, m){
   if (!H.players[pid]) return;
   // anyone in the room may start or restart; the phase check makes a second tap harmless
   if (m.t === 'start'){ if (H.phase === 'lobby' && H.order.length >= 2) startRound(); }
+  else if (m.t === 'next'){ if (H.phase === 'break') startRound(); }
   else if (m.t === 'again'){ if (H.phase === 'final') playAgain(); }
   else if (m.t === 'lie' && H.phase === 'write' && !H.lies[pid]){
     const raw = cleanText(m.text, LIE_MAX), text = tidy(raw);
@@ -857,6 +879,8 @@ function markSeen(){
   s.add(i); store.set('bluff-seen', { ...all, [k]:[...s] });
 }
 function startRound(){
+  if (H.phase === 'reveal' && breakNext()){ H.phase = 'break'; changed(); return; }
+  if (H.phase === 'break') H.base = Object.fromEntries(H.order.map(id => [id, H.players[id]?.score || 0]));
   H.round++;
   if (H.round >= H.deck.length){ H.phase = 'final'; changed(); return; }
   markSeen();
@@ -905,7 +929,7 @@ setInterval(() => {
 }, 250);
 function playAgain(){
   for (const id of H.order) if (H.players[id]) H.players[id].score = 0;
-  makeDeck(); Object.assign(H, { round:-1, phase:'lobby', lies:{}, votes:{}, options:[], gains:{}, seq:[], step:0 }); changed();
+  makeDeck(); Object.assign(H, { round:-1, phase:'lobby', lies:{}, votes:{}, options:[], gains:{}, base:{}, seq:[], step:0 }); changed();
 }
 $('endRoom').onclick = () => {
   if (!confirm('End this room for everyone?')) return;
@@ -923,9 +947,11 @@ function board(){
   return H.order.filter(id => H.players[id]).map(id => ({ id, name:H.players[id].name, av:H.players[id].av, score:H.players[id].score, gain:H.gains[id] || 0, online:H.players[id].online }))
     .sort((a, b) => b.score - a.score);
 }
+// The scores with what each player won in this round, for the break between rounds.
+const roundBoard = () => board().map(x => ({ ...x, gain:x.score - (H.base?.[x.id] || 0) }));
 function viewFor(pid){
   const p = H.players[pid], ph = H.phase;
-  const v = { phase:ph, code:H.code, name:p.name, av:p.av, score:p.score, round:H.round + 1, rounds:H.deck.length, double:isLast() };
+  const v = { phase:ph, code:H.code, name:p.name, av:p.av, score:p.score, round:H.round + 1, rounds:H.deck.length, part:part(), double:isLast() };
   if (ph === 'lobby') v.ready = H.order.length >= 2;
   if (ph === 'lobby') v.players = H.order.filter(id => H.players[id]).map(id => ({ name:H.players[id].name, av:H.players[id].av }));
   if (ph === 'write' || ph === 'vote' || ph === 'reveal') v.q = curQ().q;
@@ -935,8 +961,9 @@ function viewFor(pid){
   if (ph === 'reveal'){
     v.revealed = H.seq.slice(0, H.step).map(id => optSummary(H.options.find(o => o.id === id)));
     v.done = H.step >= H.seq.length; 
-    if (v.done){ v.gain = H.gains[pid] || 0; v.endsIn = H.nextAt - Date.now(); } else v.score -= H.gains[pid] || 0;
+    if (v.done){ v.next = nextUp(); v.gain = H.gains[pid] || 0; v.endsIn = H.nextAt - Date.now(); } else v.score -= H.gains[pid] || 0;
   }
+  if (ph === 'break') v.board = roundBoard().map(x => ({ name:x.name, av:x.av, score:x.score, gain:x.gain, me:x.id === pid }));
   if (ph === 'final'){ const b = board(); v.board = b.map(x => ({ name:x.name, av:x.av, score:x.score, me:x.id === pid })); }
   return v;
 }
@@ -974,14 +1001,16 @@ $('copyBar').onclick = copyLink;
 function chips(fn){
   return '<div class="chips">' + H.order.filter(id => H.players[id] && (H.phase === 'lobby' || online().includes(id))).map(id => fn(id, H.players[id])).join('') + '</div>';
 }
+const splashFor = (last, r, n) => last ? 'Last question! ×2' : r && r.q === 1 ? 'Round ' + r.no : 'Question ' + (r ? r.q : n);
 let fxWas = null;                      // what the host screen showed last, to react only to what is new
 function hostFx(){
   const ph = H.phase, now = { key:ph + H.round, step:H.step, n:H.order.length, ins:Object.keys(ph === 'vote' ? H.votes : H.lies).length }, was = fxWas;
   fxWas = now; if (!was) return;
   if (now.n > was.n && ph === 'lobby'){ sfx.join(); burst(innerWidth / 2, innerHeight * .7, 9, { emoji:H.players[H.order[now.n - 1]].av }); }
   if (now.key !== was.key){
-    if (ph === 'write'){ sfx.round(); splash(isLast() ? 'Last question! ×2' : 'Question ' + (H.round + 1)); }
+    if (ph === 'write'){ sfx.round(); splash(splashFor(isLast(), part(), H.round + 1)); }
     else if (ph === 'vote'){ sfx.vote(); splash('Spot the truth!'); }
+    else if (ph === 'break'){ sfx.win(); cannons(60); }
     else if (ph === 'final'){ sfx.win(); cannons(90); rain(); fireworks(9); }
   } else if (ph === 'reveal' && now.step > was.step){
     if (now.step >= H.seq.length){ sfx.truth(); cannons(60); fireworks(2); }
@@ -1008,8 +1037,9 @@ function renderHost(){
   $('hCode').textContent = H.code;
   const m = $('hostMain'), ph = H.phase;
   const K = `data-k="${H.code}-${ph}-${H.round}"`;
+  const pt = part();
   let h = '';
-  const roundHead = () => `<div class="head-row"><span class="round">Question ${H.round + 1} of ${H.deck.length}${isLast() ? ' · double points' : ''}</span>${ph === 'write' || ph === 'vote' ? `<span class="timer" data-static data-dl="${H.deadline}">${Math.max(0, Math.ceil((H.deadline - Date.now()) / 1000))}</span>` : ''}</div>
+  const roundHead = () => `<div class="head-row"><span class="round">${pt ? `Round ${pt.no} of ${pt.of} · Question ${pt.q} of ${pt.qs}` : `Question ${H.round + 1} of ${H.deck.length}`}${isLast() ? ' · double points' : ''}</span>${ph === 'write' || ph === 'vote' ? `<span class="timer" data-static data-dl="${H.deadline}">${Math.max(0, Math.ceil((H.deadline - Date.now()) / 1000))}</span>` : ''}</div>
     <div class="question">${fmtQ(curQ().q)}</div>`;
   if (ph === 'lobby'){
     const n = H.order.length;
@@ -1018,7 +1048,7 @@ function renderHost(){
         <div><div class="muted">Join on your phone at</div><div class="url">${esc(joinURL())}</div>
         <button class="small" id="hCopy" style="margin-top:10px">📋 Copy link</button>
         <div class="muted" style="margin-top:14px">with code</div><div class="bigcode">${esc(H.code)}</div></div></div><p class="nye" data-static></p></div>
-      <div class="card"><div class="head-row"><h2>Players (${n})</h2><span class="muted">${H.deck.length} question${H.deck.length === 1 ? '' : 's'}</span></div>
+      <div class="card"><div class="head-row"><h2>Players (${n})</h2><span class="muted">${H.deck.length} question${H.deck.length === 1 ? '' : 's'}${pt ? ` in ${pt.of} rounds` : ''}</span></div>
       ${n ? chips((id, p) => `<span data-k="${id}" class="chip ${p.online ? '' : 'off'}"><span class="av">${p.av}</span> ${esc(p.name)}${p.local ? '' : `<button class="x" data-kick="${id}" title="Remove">✕</button>`}</span>`) : '<p class="muted">Waiting for players to join…</p>'}
       <button class="big pink" id="hStart" ${n < 2 ? 'disabled' : ''}>${n < 2 ? 'Need at least 2 players' : 'Start game'}</button></div>`;
   } else if (ph === 'write'){
@@ -1034,8 +1064,12 @@ function renderHost(){
     const done = H.step >= H.seq.length;
     h = `<div class="card" ${K}>${roundHead()}<div class="revs">${revealHTML(H.seq.slice(0, H.step).map(id => optSummary(H.options.find(o => o.id === id))))}</div>
       ${done ? unpickedHTML() : ''}
-      <div class="foot">${done ? `<button class="big pink" id="hNext">${H.round + 1 >= H.deck.length ? 'Final scores' : 'Next question'} in <span data-static data-dl="${H.nextAt}">10</span></button>` : '<button class="ghost" id="hRevealAll">Reveal all</button>'}</div></div>
+      <div class="foot">${done ? `<button class="big pink" id="hNext">${nextUp()} in <span data-static data-dl="${H.nextAt}">10</span></button>` : '<button class="ghost" id="hRevealAll">Reveal all</button>'}</div></div>
       ${done ? `<div class="card"><h2>Scores</h2>${boardHTML(board(), true)}</div>` : ''}`;
+  } else if (ph === 'break'){
+    const b = roundBoard(), most = Math.max(0, ...b.map(x => x.gain)), best = most ? b.filter(x => x.gain === most) : [];
+    h = `<div class="card" ${K}><div class="winner">Round ${pt.no} of ${pt.of} done!</div>${best.length ? `<p class="edition" style="margin-bottom:18px">Best this round: ${esc(best.map(x => x.name).join(' & '))}, +${most}</p>` : ''}${boardHTML(b, true)}
+      <div class="foot"><button class="big pink" id="hRound">Start round ${pt.no + 1}</button></div></div>`;
   } else if (ph === 'final'){
     const b = board(), top = b.filter(x => x.score === b[0].score);
     h = `<div class="card" ${K}><div class="big-emoji">🏆</div><div class="winner">${top.length ? esc(top.map(x => x.name).join(' & ')) + (top.length > 1 ? ' tie!' : ' wins!') : 'Game over'}</div><p class="edition" style="margin-bottom:18px">Best liar of ${new Date().getFullYear()} 🥂</p>${boardHTML(b, false)}
@@ -1046,7 +1080,7 @@ function renderHost(){
   hostFx();
   m.querySelectorAll('[data-kick]').forEach(b => b.onclick = () => kick(b.dataset.kick));
   const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
-  on('hCopy', copyLink); on('hStart', startRound); on('hNext', startRound); on('hAgain', playAgain); on('hRevealAll', revealAll);
+  on('hCopy', copyLink); on('hStart', startRound); on('hNext', startRound); on('hAgain', playAgain); on('hRound', () => { if (H.phase === 'break') startRound(); }); on('hRevealAll', revealAll);
   on('hSkip', () => H.phase === 'write' ? toVote() : toReveal());
   if (ph === 'lobby') loadQR().then(() => {
     const box = $('qrBox'); if (!box || !H || box._url === joinURL()) return;
@@ -1076,7 +1110,7 @@ function renderPlayer(root, v, act){
   if (root._key === key){ const t = root.querySelector('[data-dl]'); if (t) t.dataset.dl = root._dl; return; }
   root._key = key;
   const ph = v.phase;
-  const head = `<div class="head-row"><span class="round">Question ${+v.round}/${+v.rounds}${v.double ? ' · ×2' : ''}</span>${endsIn != null && ph !== 'reveal' ? `<span class="timer" data-static data-dl="${root._dl}"></span>` : `<span class="pill">${+v.score} pts</span>`}</div>
+  const head = `<div class="head-row"><span class="round">${v.part ? `Round ${+v.part.no}/${+v.part.of} · Question ${+v.part.q}/${+v.part.qs}` : `Question ${+v.round}/${+v.rounds}`}${v.double ? ' · ×2' : ''}</span>${endsIn != null && ph !== 'reveal' ? `<span class="timer" data-static data-dl="${root._dl}"></span>` : `<span class="pill">${+v.score} pts</span>`}</div>
     <div class="question">${fmtQ(v.q || '')}</div>`;
   let h = '';
   if (ph === 'lobby'){
@@ -1093,7 +1127,11 @@ function renderPlayer(root, v, act){
         + `<div class="opts">${v.options.map((o, i) => `<button style="--i:${i}" class="opt ${v.voted === o.id ? 'picked' : ''}" data-opt="${esc(o.id)}" ${v.voted ? 'disabled' : ''}>${esc(o.text)}</button>`).join('')}</div>`
       : '<p class="muted">Nothing for you to vote on this time. Sit tight!</p>') + '</div>';
   } else if (ph === 'reveal'){
-    h = `<div data-k="${esc(v.code)}-${esc(ph)}-${+v.round}" class="card">${head}${revealHTML(v.revealed)}${v.done ? `<div class="gain">+${+v.gain}</div><p class="muted center">You have ${+v.score} points<br>${v.round >= v.rounds ? 'Final scores' : 'Next question'} in <span data-static data-dl="${root._dl}">10</span></p>` : ''}</div>`;
+    h = `<div data-k="${esc(v.code)}-${esc(ph)}-${+v.round}" class="card">${head}${revealHTML(v.revealed)}${v.done ? `<div class="gain">+${+v.gain}</div><p class="muted center">You have ${+v.score} points<br>${esc(v.next)} in <span data-static data-dl="${root._dl}">10</span></p>` : ''}</div>`;
+  } else if (ph === 'break'){
+    const mine = v.board.find(x => x.me), rank = v.board.filter(x => x.score > mine.score).length + 1;
+    h = `<div data-k="${esc(v.code)}-${esc(ph)}-${+v.round}" class="card"><div class="winner">Round ${+v.part.no} done!</div><p class="muted center" style="margin-bottom:14px">You won ${+mine.gain} points this round and you're #${rank} overall.</p>${boardHTML(v.board, true)}
+      <div class="foot"><button class="big pink" data-go="next">Start round ${+v.part.no + 1}</button></div></div>`;
   } else if (ph === 'final'){
     const mine = v.board.find(x => x.me).score, rank = v.board.filter(x => x.score > mine).length + 1;
     h = `<div data-k="${esc(v.code)}-${esc(ph)}-${+v.round}" class="card"><div class="big-emoji">${rank === 1 ? '🏆' : rank <= 3 ? '🎉' : '👏'}</div><div class="winner">${rank === 1 ? 'You win!' : 'You came #' + rank}</div>${boardHTML(v.board, false)}
@@ -1103,9 +1141,10 @@ function renderPlayer(root, v, act){
   const fx = [v.code, ph, v.round, !!v.done].join();
   if (root.id === 'playerMain' && root._fx !== fx){
     root._fx = fx;
-    if (ph === 'write') splash(v.double ? 'Last question! ×2' : 'Question ' + (+v.round));
+    if (ph === 'write') splash(splashFor(v.double, v.part, +v.round));
     else if (ph === 'vote') splash('Spot the truth!');
     else if (ph === 'reveal' && v.done){ if (v.gain > 0){ sfx.truth(); cannons(45); } else sfx.zero(); }
+    else if (ph === 'break') sfx.join();
     else if (ph === 'final'){ if (v.board.find(x => x.me)?.score === v.board[0].score){ sfx.win(); cannons(); rain(); fireworks(7); } else { sfx.join(); rain(2500); } }
   }
   const ni = root.querySelector('.lie-in');
