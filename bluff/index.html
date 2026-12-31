@@ -193,7 +193,8 @@ input,textarea{transition:border-color .2s,box-shadow .2s}
 .rev.truth{animation:tada .8s ease}
 @keyframes tada{0%{transform:scale(.6);opacity:0}40%{transform:scale(1.06) rotate(-1.5deg);opacity:1}60%{transform:rotate(1.5deg)}80%{transform:rotate(-.7deg)}}
 .board li{animation:rise .4s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:calc(var(--i,0)*80ms)}
-.board .sc{font-variant-numeric:tabular-nums}
+.board .sc,.board .tot{font-variant-numeric:tabular-nums}
+.board .tot{color:var(--muted);opacity:.75;font-size:14px;min-width:5.6em;text-align:right;white-space:nowrap}
 .big-emoji{animation:bob 2.2s ease-in-out infinite}
 .gain{animation:tada .7s ease}
 .av{font-size:1.2em;line-height:1}
@@ -269,7 +270,7 @@ input,textarea{transition:border-color .2s,box-shadow .2s}
   #hostMain .board .rk{width:auto;min-width:1.2em}
   #hostMain .board .nm{min-width:0;overflow-wrap:anywhere}
   #hostMain .board .sc{font-size:calc(var(--u)*4.2)}
-  #hostMain .board .gn{font-size:calc(var(--u)*2.8)}
+  #hostMain .board .gn,#hostMain .board .tot{font-size:calc(var(--u)*2.8)}
   #hostMain .board.many{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),auto);grid-auto-columns:minmax(0,1fr);column-gap:calc(var(--u)*2)}
   #hostGrid.scores #hostMain .board.many{display:block}
   #hostMain .big-emoji{font-size:calc(var(--u)*11);line-height:1.1;margin:0}
@@ -618,7 +619,7 @@ function renderPer(){
   const n = countToPlay(), per = perFrom(), full = per && Math.floor(n / per), rest = per && n % per;
   $('perText').textContent = !per ? 'Leave empty to play all the questions in one go.'
     : n <= per ? `All ${n} questions fit in one round.`
-    : `${full} round${full === 1 ? '' : 's'} of ${per}${rest ? `, then a last round of ${rest}` : ''}. The scores are shown after each round, and the next one starts when you're ready.`;
+    : `${full} round${full === 1 ? '' : 's'} of ${per}${rest ? `, then a last round of ${rest}` : ''}. Scores start from 0 each round. The totals are shown after each round, and the next one starts when somebody presses start.`;
 }
 $('sPer').value = store.get('bluff-per', '') || '';
 $('sPer').addEventListener('input', () => { store.set('bluff-per', perFrom()); renderPer(); });
@@ -947,11 +948,14 @@ function board(){
   return H.order.filter(id => H.players[id]).map(id => ({ id, name:H.players[id].name, av:H.players[id].av, score:H.players[id].score, gain:H.gains[id] || 0, online:H.players[id].online }))
     .sort((a, b) => b.score - a.score);
 }
-// The scores with what each player won in this round, for the break between rounds.
-const roundBoard = () => board().map(x => ({ ...x, gain:x.score - (H.base?.[x.id] || 0) }));
+// While a round is played everyone sees only its own points, counted from 0. H.base holds the totals from before it.
+const roundScore = id => (H.players[id]?.score || 0) - (H.base?.[id] || 0);
+const liveBoard = () => board().map(x => ({ ...x, score:roundScore(x.id) })).sort((a, b) => b.score - a.score);
+// The break between rounds: best of this round first, with the total so far next to it.
+const roundBoard = () => liveBoard().map(x => ({ ...x, total:H.players[x.id].score }));
 function viewFor(pid){
   const p = H.players[pid], ph = H.phase;
-  const v = { phase:ph, code:H.code, name:p.name, av:p.av, score:p.score, round:H.round + 1, rounds:H.deck.length, part:part(), double:isLast() };
+  const v = { phase:ph, code:H.code, name:p.name, av:p.av, score:roundScore(pid), round:H.round + 1, rounds:H.deck.length, part:part(), double:isLast() };
   if (ph === 'lobby') v.ready = H.order.length >= 2;
   if (ph === 'lobby') v.players = H.order.filter(id => H.players[id]).map(id => ({ name:H.players[id].name, av:H.players[id].av }));
   if (ph === 'write' || ph === 'vote' || ph === 'reveal') v.q = curQ().q;
@@ -963,7 +967,7 @@ function viewFor(pid){
     v.done = H.step >= H.seq.length; 
     if (v.done){ v.next = nextUp(); v.gain = H.gains[pid] || 0; v.endsIn = H.nextAt - Date.now(); } else v.score -= H.gains[pid] || 0;
   }
-  if (ph === 'break') v.board = roundBoard().map(x => ({ name:x.name, av:x.av, score:x.score, gain:x.gain, me:x.id === pid }));
+  if (ph === 'break') v.board = roundBoard().map(x => ({ name:x.name, av:x.av, score:x.score, total:x.total, me:x.id === pid }));
   if (ph === 'final'){ const b = board(); v.board = b.map(x => ({ name:x.name, av:x.av, score:x.score, me:x.id === pid })); }
   return v;
 }
@@ -1065,10 +1069,10 @@ function renderHost(){
     h = `<div class="card" ${K}>${roundHead()}<div class="revs">${revealHTML(H.seq.slice(0, H.step).map(id => optSummary(H.options.find(o => o.id === id))))}</div>
       ${done ? unpickedHTML() : ''}
       <div class="foot">${done ? `<button class="big pink" id="hNext">${nextUp()} in <span data-static data-dl="${H.nextAt}">10</span></button>` : '<button class="ghost" id="hRevealAll">Reveal all</button>'}</div></div>
-      ${done ? `<div class="card"><h2>Scores</h2>${boardHTML(board(), true)}</div>` : ''}`;
+      ${done ? `<div class="card"><h2>${pt ? `Round ${pt.no} scores` : 'Scores'}</h2>${boardHTML(liveBoard(), true)}</div>` : ''}`;
   } else if (ph === 'break'){
-    const b = roundBoard(), most = Math.max(0, ...b.map(x => x.gain)), best = most ? b.filter(x => x.gain === most) : [];
-    h = `<div class="card" ${K}><div class="winner">Round ${pt.no} of ${pt.of} done!</div>${best.length ? `<p class="edition" style="margin-bottom:18px">Best this round: ${esc(best.map(x => x.name).join(' & '))}, +${most}</p>` : ''}${boardHTML(b, true)}
+    const b = roundBoard(), most = Math.max(0, ...b.map(x => x.score)), best = most ? b.filter(x => x.score === most) : [];
+    h = `<div class="card" ${K}><div class="winner">Round ${pt.no} of ${pt.of} done!</div>${best.length ? `<p class="edition" style="margin-bottom:18px">Best this round: ${esc(best.map(x => x.name).join(' & '))}, +${most}</p>` : ''}${boardHTML(b, false)}
       <div class="foot"><button class="big pink" id="hRound">Start round ${pt.no + 1}</button></div></div>`;
   } else if (ph === 'final'){
     const b = board(), top = b.filter(x => x.score === b[0].score);
@@ -1100,7 +1104,7 @@ function revealHTML(items){
 }
 function boardHTML(b, gains){
   return `<ol class="board ${b.length > 5 ? 'many' : ''}" style="--rows:${Math.ceil(b.length / 2)}">` + b.map((x, i) => `<li data-k="${esc(x.name)}" style="--i:${i}" class="${i === 0 && x.score > 0 ? 'first' : ''} ${x.me ? 'me' : ''}"><span class="rk">${i + 1}</span><span class="nm"><span class="av">${esc(x.av)}</span> ${esc(x.name)}</span>
-    ${gains && x.gain ? `<span class="gn">+${x.gain}</span>` : ''}<span class="sc" data-static data-from="${gains ? x.score - x.gain : 0}" data-to="${+x.score}"></span></li>`).join('') + '</ol>';
+    ${gains && x.gain ? `<span class="gn">+${x.gain}</span>` : ''}<span class="sc" data-static data-from="${gains ? x.score - x.gain : 0}" data-to="${+x.score}"></span>${x.total != null ? `<span class="tot">total ${+x.total}</span>` : ''}</li>`).join('') + '</ol>';
 }
 
 /* ===================== PLAYER VIEW (remote and host-local) ===================== */
@@ -1127,10 +1131,10 @@ function renderPlayer(root, v, act){
         + `<div class="opts">${v.options.map((o, i) => `<button style="--i:${i}" class="opt ${v.voted === o.id ? 'picked' : ''}" data-opt="${esc(o.id)}" ${v.voted ? 'disabled' : ''}>${esc(o.text)}</button>`).join('')}</div>`
       : '<p class="muted">Nothing for you to vote on this time. Sit tight!</p>') + '</div>';
   } else if (ph === 'reveal'){
-    h = `<div data-k="${esc(v.code)}-${esc(ph)}-${+v.round}" class="card">${head}${revealHTML(v.revealed)}${v.done ? `<div class="gain">+${+v.gain}</div><p class="muted center">You have ${+v.score} points<br>${esc(v.next)} in <span data-static data-dl="${root._dl}">10</span></p>` : ''}</div>`;
+    h = `<div data-k="${esc(v.code)}-${esc(ph)}-${+v.round}" class="card">${head}${revealHTML(v.revealed)}${v.done ? `<div class="gain">+${+v.gain}</div><p class="muted center">You have ${+v.score} points${v.part ? ' this round' : ''}<br>${esc(v.next)} in <span data-static data-dl="${root._dl}">10</span></p>` : ''}</div>`;
   } else if (ph === 'break'){
-    const mine = v.board.find(x => x.me), rank = v.board.filter(x => x.score > mine.score).length + 1;
-    h = `<div data-k="${esc(v.code)}-${esc(ph)}-${+v.round}" class="card"><div class="winner">Round ${+v.part.no} done!</div><p class="muted center" style="margin-bottom:14px">You won ${+mine.gain} points this round and you're #${rank} overall.</p>${boardHTML(v.board, true)}
+    const mine = v.board.find(x => x.me), rank = v.board.filter(x => x.total > mine.total).length + 1;
+    h = `<div data-k="${esc(v.code)}-${esc(ph)}-${+v.round}" class="card"><div class="winner">Round ${+v.part.no} done!</div><p class="muted center" style="margin-bottom:14px">You won ${+mine.score} points this round and you're #${rank} overall.</p>${boardHTML(v.board, false)}
       <div class="foot"><button class="big pink" data-go="next">Start round ${+v.part.no + 1}</button></div></div>`;
   } else if (ph === 'final'){
     const mine = v.board.find(x => x.me).score, rank = v.board.filter(x => x.score > mine).length + 1;
